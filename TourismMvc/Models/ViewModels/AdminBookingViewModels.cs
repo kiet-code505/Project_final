@@ -37,8 +37,7 @@ public class AdminBookingIndexViewModel
     public int TotalItems { get; set; }
     public int TotalPages => Math.Max(1, (int)Math.Ceiling((double)TotalItems / Filter.PageSize));
     public int StatTotal { get; set; }
-    public int StatPending { get; set; }
-    public int StatPaid { get; set; }
+    public int StatConfirmed { get; set; }
     public int StatClosed { get; set; }
 }
 
@@ -49,9 +48,7 @@ public class AdminBookingDetailsViewModel
     public string? AccountEmail { get; set; }
     public string ReturnUrl { get; set; } = "/admin/bookings";
     public string? CancelBlockedReason { get; set; }
-    public string? ConfirmBlockedReason { get; set; }
     public bool CanCancel => CancelBlockedReason == null;
-    public bool CanConfirm => ConfirmBlockedReason == null;
 }
 
 public class AdminBookingActionInput
@@ -64,7 +61,6 @@ public class AdminBookingActionInput
 public class AdminBookingActionViewModel
 {
     public required AdminBookingDetailsViewModel Details { get; set; }
-    public bool ConfirmPayment { get; set; }
-    public bool Allowed => ConfirmPayment ? Details.CanConfirm : Details.CanCancel;
-    public string? BlockedReason => ConfirmPayment ? Details.ConfirmBlockedReason : Details.CancelBlockedReason;
+    public bool Allowed => Details.CanCancel;
+    public string? BlockedReason => Details.CancelBlockedReason;
 }

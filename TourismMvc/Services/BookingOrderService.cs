@@ -6,14 +6,13 @@ using Microsoft.EntityFrameworkCore;
 using TourismMvc.Data;
 using TourismMvc.Models.Entities;
 using TourismMvc.Models.ViewModels;
-using Microsoft.Extensions.Options;
-using TourismMvc.Payments;
+using TourismMvc.Helpers;
 
 namespace TourismMvc.Services;
 
-public class BookingOrderService(AppDbContext db, IOptions<VnpayOptions> paymentOptions, TimeProvider clock) : IBookingOrderService
+public class BookingOrderService(AppDbContext db, TimeProvider clock) : IBookingOrderService
 {
-    private static DateTime Today => TimeZoneInfo.ConvertTimeBySystemTimeZoneId(DateTime.UtcNow, "SE Asia Standard Time").Date;
+    private DateTime Today => BookingTime.Now(clock).Date;
     private static string Quote(TourDeparture departure, IEnumerable<DeparturePricing> prices) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(
         departure.DepartureDate.ToString("O") + "|" + string.Join("|", prices.OrderBy(p => p.PassengerType).ThenBy(p => p.PricingID)
             .Select(p => $"{p.PassengerType}:{p.OriginalPrice.ToString(CultureInfo.InvariantCulture)}:{p.SalePrice?.ToString(CultureInfo.InvariantCulture)}")))));
@@ -98,13 +97,12 @@ public class BookingOrderService(AppDbContext db, IOptions<VnpayOptions> payment
         var total = passengers.Sum(p => p.BasePrice);
         var booking = new Booking
         {
-            BookingCode = submission.Code, BookingDate = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(DateTime.UtcNow, "SE Asia Standard Time"),
+            BookingCode = submission.Code, BookingDate = BookingTime.Now(clock),
             ContactFullName = input.ContactFullName.Trim(), ContactEmail = input.ContactEmail.Trim(), ContactPhone = input.ContactPhone.Trim(),
             ContactAddress = input.ContactAddress.Trim(), CustomerNote = input.CustomerNote?.Trim(),
             DepartureId = departure.DepartureID, UserId = submission.UserId, Passengers = passengers, TotalPassengers = passengers.Count,
             SubtotalPrice = total, TotalPrice = total,
-            BookingStatus = total > 0 ? BookingStatus.PENDING_PAYMENT : BookingStatus.PENDING_CONFIRMATION,
-            PaymentDeadline = total > 0 ? PaymentTime.Now(clock).AddMinutes(Math.Clamp(paymentOptions.Value.HoldMinutes, 5, 30)) : null,
+            BookingStatus = BookingStatus.CONFIRMED,
             ReservedSeats = seats
         };
         departure.AvailableSlots -= seats;

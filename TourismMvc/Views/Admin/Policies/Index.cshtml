@@ -140,7 +140,6 @@ else
             {
                 (L["Giá tour bao gồm"], p.TourPriceIncludes, "check-circle-2"),
                 (L["Giá tour không bao gồm"], p.TourPriceExcludes, "x-circle"),
-                (L["Điều kiện thanh toán"], p.PaymentConditions, "credit-card"),
                 (L["Quy định huỷ tour"], p.CancellationRules, "alert-octagon")
             };
             var filledCount = fields.Count(f => !string.IsNullOrWhiteSpace(f.Item2));
@@ -166,8 +165,8 @@ else
                             <strong>@item.UsageCount</strong>
                             <small>tour</small>
                         </span>
-                        <span class="complete-chip" title="@filledCount/4 mục điều khoản đã điền">
-                            @filledCount/4 @L["điều khoản"]
+                        <span class="complete-chip" title="@filledCount/3 mục điều khoản đã điền">
+                            @filledCount/3 @L["điều khoản"]
                         </span>
                         <div class="row-actions">
                             <a class="icon-btn icon-edit" href="/admin/policies/@p.PolicyTemplateID/edit" title="@L["Chỉnh sửa"]"><i data-lucide="pencil"></i></a>

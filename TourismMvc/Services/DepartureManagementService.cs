@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using TourismMvc.Models.Entities;
 using TourismMvc.Models.ViewModels;
-using TourismMvc.Payments;
+using TourismMvc.Helpers;
 
 namespace TourismMvc.Services;
 
@@ -71,7 +71,7 @@ public partial class DepartureService
             {
                 errors.AddModelError("", "Lịch đã thay đổi sau khi bạn mở trang (có thể vừa có booking mới). Vui lòng tải lại trang sửa trước khi lưu."); return null;
             }
-            if (!model.DepartureDate.HasValue || (model.DepartureDate != d.DepartureDate && model.DepartureDate <= PaymentTime.Now(clock)))
+            if (!model.DepartureDate.HasValue || (model.DepartureDate != d.DepartureDate && model.DepartureDate <= BookingTime.Now(clock)))
                 errors.AddModelError(nameof(model.DepartureDate), "Ngày khởi hành mới phải ở trong tương lai.");
             // Serialize duplicate checks for this tour, including concurrent create/clone requests.
             await db.Database.ExecuteSqlInterpolatedAsync($"SELECT pg_advisory_xact_lock(73521, {model.TourId})");
@@ -148,7 +148,7 @@ public partial class DepartureService
 
     public async Task<int?> CloneAsync(int id, DepartureCloneViewModel model, ModelStateDictionary errors)
     {
-        if (!model.NewDepartureDate.HasValue || model.NewDepartureDate <= PaymentTime.Now(clock)) errors.AddModelError(nameof(model.NewDepartureDate), "Ngày khởi hành mới phải ở trong tương lai.");
+        if (!model.NewDepartureDate.HasValue || model.NewDepartureDate <= BookingTime.Now(clock)) errors.AddModelError(nameof(model.NewDepartureDate), "Ngày khởi hành mới phải ở trong tương lai.");
         if (model.AvailableSlots is null or < 1) errors.AddModelError(nameof(model.AvailableSlots), "Số chỗ phải lớn hơn 0.");
         if (!errors.IsValid) return null;
         await using var transaction = await db.Database.BeginTransactionAsync();

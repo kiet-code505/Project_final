@@ -1,7 +1,13 @@
 {
   "ExpandedNodes": [
     "",
-    "\\TourismMvc"
+    "\\TourismMvc",
+    "\\TourismMvc\\Controllers",
+    "\\TourismMvc\\Controllers\\Admin",
+    "\\TourismMvc\\Models",
+    "\\TourismMvc\\Services",
+    "\\TourismMvc\\wwwroot"
   ],
+  "SelectedNode": "\\TourismMvc\\Services\\ILocationService.cs",
   "PreviewInSolutionExplorer": false
 }

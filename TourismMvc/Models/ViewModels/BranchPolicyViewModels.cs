@@ -100,8 +100,6 @@ public class PolicyFormViewModel
     [Display(Name = "Giá tour không bao gồm")]
     public string? TourPriceExcludes { get; set; }
 
-    [Display(Name = "Điều kiện thanh toán")]
-    public string? PaymentConditions { get; set; }
 
     [Display(Name = "Quy định huỷ tour")]
     public string? CancellationRules { get; set; }

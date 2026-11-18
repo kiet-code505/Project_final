@@ -19,8 +19,7 @@ public class Booking
     [Column("total_passengers")] public int TotalPassengers { get; set; }
     [Column("subtotal_price")] public decimal SubtotalPrice { get; set; }
     [Column("total_price")] public decimal TotalPrice { get; set; }
-    [Column("booking_status")] public BookingStatus BookingStatus { get; set; } = BookingStatus.PENDING_CONFIRMATION;
-    [Column("payment_deadline")] public DateTime? PaymentDeadline { get; set; }
+    [Column("booking_status")] public BookingStatus BookingStatus { get; set; } = BookingStatus.CONFIRMED;
     [Column("reserved_seats")] public int? ReservedSeats { get; set; }
     [Column("seats_released")] public bool SeatsReleased { get; set; }
 
@@ -30,7 +29,6 @@ public class Booking
     public User? User { get; set; }
 
     public List<BookingPassenger> Passengers { get; set; } = new();
-    public List<VnpayPayment> Payments { get; set; } = new();
 }
 
 [Table("booking_passengers")]

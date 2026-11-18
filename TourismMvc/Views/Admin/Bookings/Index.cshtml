@@ -10,12 +10,11 @@
     }.Where(x => !string.IsNullOrEmpty(x.Value)));
 }
 <link rel="stylesheet" href="~/css/admin-bookings.css" asp-append-version="true" />
-<header class="page-header"><div class="title-block"><div class="title-icon"><i data-lucide="tickets"></i></div><div><h1>@L["Quản lý booking"]</h1><p>@L["Theo dõi đơn đặt tour, hành khách và trạng thái thanh toán"]</p></div></div></header>
-<section class="stats-grid" aria-label="@L["Thống kê booking"]">
+<header class="page-header"><div class="title-block"><div class="title-icon"><i data-lucide="tickets"></i></div><div><h1>@L["Quản lý booking"]</h1><p>@L["Theo dõi đơn đặt tour, hành khách và trạng thái booking"]</p></div></div></header>
+<section class="stats-grid booking-stats" aria-label="@L["Thống kê booking"]">
     <div class="stat-card"><div class="stat-icon stat-blue"><i data-lucide="tickets"></i></div><div><div class="stat-label">@L["Tổng booking"]</div><div class="stat-value">@Model.StatTotal</div></div></div>
-    <div class="stat-card"><div class="stat-icon stat-amber"><i data-lucide="clock"></i></div><div><div class="stat-label">@L["Đang chờ xử lý"]</div><div class="stat-value">@Model.StatPending</div></div></div>
-    <div class="stat-card"><div class="stat-icon booking-paid"><i data-lucide="circle-check"></i></div><div><div class="stat-label">@L["Đã thanh toán"]</div><div class="stat-value">@Model.StatPaid</div></div></div>
-    <div class="stat-card"><div class="stat-icon booking-cancelled"><i data-lucide="circle-x"></i></div><div><div class="stat-label">@L["Đã hủy / hết hạn"]</div><div class="stat-value">@Model.StatClosed</div></div></div>
+    <div class="stat-card"><div class="stat-icon booking-confirmed"><i data-lucide="circle-check"></i></div><div><div class="stat-label">@L["Đã xác nhận"]</div><div class="stat-value">@Model.StatConfirmed</div></div></div>
+    <div class="stat-card"><div class="stat-icon booking-cancelled"><i data-lucide="circle-x"></i></div><div><div class="stat-label">@L["Đã hủy"]</div><div class="stat-value">@Model.StatClosed</div></div></div>
 </section>
 <form method="get" action="/admin/bookings" class="booking-filter">
     <div asp-validation-summary="All" class="booking-validation" role="alert"></div>

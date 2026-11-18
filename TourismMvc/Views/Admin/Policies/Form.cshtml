@@ -63,15 +63,10 @@
         </div>
     </div>
 
-    @* ── Section: Thanh toán & Huỷ tour ── *@
+    @* ── Section: Huỷ tour ── *@
     <div class="form-section" style="margin-top: 24px;">
-        <h3 class="card-title"><i data-lucide="scale"></i> @L["Điều kiện thanh toán & Quy định huỷ tour"]</h3>
+        <h3 class="card-title"><i data-lucide="scale"></i> @L["Quy định huỷ tour"]</h3>
 
-        <div class="form-group">
-            <label asp-for="PaymentConditions">@L["Điều kiện thanh toán"]</label>
-            <textarea asp-for="PaymentConditions" rows="5" placeholder="@L["Quy định đặt cọc và thanh toán số tiền còn lại trước ngày khởi hành..."]"></textarea>
-            <span asp-validation-for="PaymentConditions" class="field-error"></span>
-        </div>
 
         <div class="form-group">
             <label asp-for="CancellationRules">@L["Quy định huỷ tour"]</label>

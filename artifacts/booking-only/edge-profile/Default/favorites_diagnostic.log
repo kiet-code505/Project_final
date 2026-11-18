@@ -1,0 +1,11 @@
+2026-11-14 13:44:08.035: [INFO] CurrentProfilePath: D:\TourismMvc\artifacts\booking-only\edge-profile\Default
+2026-11-14 13:44:08.035: [INFO] Profiles total count: 1
+2026-11-14 13:44:08.035: [INFO] Profile: name=Profile 1 path=D:\TourismMvc\artifacts\booking-only\edge-profile\Default lastActive=null
+2026-11-14 13:44:08.035: [INFO] LastUsedProfileDir: D:\TourismMvc\artifacts\booking-only\edge-profile\Default
+2026-11-14 13:44:08.036: [INFO] VisibilityChanged: 0
+2026-11-14 13:44:08.103: [INFO] OnDoneLoading sync enabled: 0
+2026-11-14 13:44:08.103: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-14 13:44:08.103: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-14 13:44:08.103: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-14 13:44:08.110: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-11-14 13:46:25.119: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1

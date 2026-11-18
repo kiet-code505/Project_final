@@ -8,7 +8,7 @@ using TourismMvc.Services;
 namespace TourismMvc.Controllers;
 
 [AllowAnonymous, ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-public class BookingController(IBookingOrderService bookingService, BookingSubmissionProtector protector, IVnpayPaymentService payments) : Controller
+public class BookingController(IBookingOrderService bookingService, BookingSubmissionProtector protector) : Controller
 {
     private int? CurrentUserId => int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var id) ? id : null;
 
@@ -62,36 +62,7 @@ public class BookingController(IBookingOrderService bookingService, BookingSubmi
     {
         var booking = await AccessibleBookingAsync(code);
         if (booking == null) return NotFound();
-        return View(new BookingConfirmationViewModel { Booking = booking, Payment = await payments.GetStateAsync(booking.BookingID) });
-    }
-
-    [HttpPost("/booking/complete/{code}/pay"), ValidateAntiForgeryToken]
-    public async Task<IActionResult> Pay(string code)
-    {
-        var booking = await AccessibleBookingAsync(code);
-        if (booking == null) return NotFound();
-        var result = await payments.StartAsync(booking.BookingID, HttpContext.Connection.RemoteIpAddress?.ToString() ?? "127.0.0.1");
-        if (result.Url != null) return Redirect(result.Url);
-        TempData["PaymentError"] = result.Error;
-        return RedirectToAction(nameof(Complete), new { code });
-    }
-
-    [HttpPost("/booking/complete/{code}/refresh"), ValidateAntiForgeryToken]
-    public async Task<IActionResult> RefreshPayment(string code)
-    {
-        if (await AccessibleBookingAsync(code) == null) return NotFound();
-        await payments.RefreshAsync(code, HttpContext.RequestAborted);
-        TempData["PaymentNotice"] = "Đã kiểm tra trạng thái thanh toán. Nếu bạn vừa thanh toán, kết quả có thể cần thêm thời gian để cập nhật.";
-        return RedirectToAction(nameof(Complete), new { code });
-    }
-
-    [HttpGet("/booking/complete/{code}/status")]
-    public async Task<IActionResult> PaymentStatus(string code)
-    {
-        var booking = await AccessibleBookingAsync(code);
-        if (booking == null) return NotFound();
-        var state = await payments.GetStateAsync(booking.BookingID);
-        return Json(new { status = booking.BookingStatus.ToString(), needsReview = state.NeedsReview });
+        return View(new BookingConfirmationViewModel { Booking = booking });
     }
 
     private async Task<TourismMvc.Models.Entities.Booking?> AccessibleBookingAsync(string code)

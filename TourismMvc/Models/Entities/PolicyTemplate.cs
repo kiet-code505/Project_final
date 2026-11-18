@@ -23,7 +23,6 @@ public class PolicyTemplate : BaseEntity
 
     [Column("tour_price_includes")] public string? TourPriceIncludes { get; set; }   // Giá tour bao gồm
     [Column("tour_price_excludes")] public string? TourPriceExcludes { get; set; }   // Giá tour không bao gồm
-    [Column("payment_conditions")] public string? PaymentConditions { get; set; }    // Điều kiện thanh toán
     [Column("regular_day_cancellation_rules")] public string? CancellationRules { get; set; } // Quy định huỷ tour
 
     [Column("contact_id")] public int? ContactId { get; set; }   // Chi nhánh phụ trách

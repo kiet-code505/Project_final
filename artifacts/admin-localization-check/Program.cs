@@ -43,7 +43,7 @@ if (args.Contains("--serve")) { Console.WriteLine("Isolated in-memory preview: h
 void Check(bool ok, string message) { if (!ok) throw new Exception(message); Console.WriteLine("PASS " + message); }
 using var client = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false, CookieContainer = new CookieContainer() }) { BaseAddress = new Uri(address) };
 client.DefaultRequestHeaders.AcceptLanguage.ParseAdd("vi-VN");
-var pages = new[] { "Locations/Index", "Locations/Form", "Branches/Index", "Branches/Form", "Policies/Index", "Policies/Form", "Tours/Index", "Tours/Form", "Tours/Details", "Departures/Index", "Departures/Form", "Departures/Details", "Departures/Clone", "Users/Index", "Users/Details", "Users/Status", "Bookings/Index", "Bookings/Details", "Bookings/Action", "Payments/Index", "Account/Login" };
+var pages = new[] { "Locations/Index", "Locations/Form", "Branches/Index", "Branches/Form", "Policies/Index", "Policies/Form", "Tours/Index", "Tours/Form", "Tours/Details", "Departures/Index", "Departures/Form", "Departures/Details", "Departures/Clone", "Users/Index", "Users/Details", "Users/Status", "Bookings/Index", "Bookings/Details", "Bookings/Action", "Account/Login" };
 foreach (var language in new[] { "en", "vi" }) {
     foreach (var page in pages) {
         var url = "/admin/localization-preview/" + page + "?search=test&page=2";
@@ -92,7 +92,7 @@ public sealed class PreviewController : Controller {
             ("Departures", "Index") => typeof(DepartureIndexViewModel), ("Departures", "Details") => typeof(DepartureDetailViewModel), ("Departures", "Clone") => typeof(DepartureCloneViewModel), ("Departures", _) => typeof(DepartureFormViewModel),
             ("Users", "Index") => typeof(AdminUserIndexViewModel), ("Users", "Details") => typeof(AdminUserDetailsViewModel), ("Users", _) => typeof(AdminUserStatusViewModel),
             ("Bookings", "Index") => typeof(AdminBookingIndexViewModel), ("Bookings", "Details") => typeof(AdminBookingDetailsViewModel), ("Bookings", _) => typeof(AdminBookingActionViewModel),
-            ("Payments", _) => typeof(AdminPaymentViewModel), _ => typeof(LoginViewModel)
+            _ => typeof(LoginViewModel)
         };
         var model = Sample(type);
         if (model is LoginViewModel login) login.IsAdminLogin = true;

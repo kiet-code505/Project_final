@@ -52,7 +52,6 @@ public class BookingOrderViewModel
 public class BookingConfirmationViewModel
 {
     public required Booking Booking { get; init; }
-    public BookingPaymentState Payment { get; init; } = new();
 }
 
 public record BookingSubmission(string Code, int DepartureId, string QuoteStamp, int? UserId, string BrowserId);

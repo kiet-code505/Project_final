@@ -1,0 +1,64 @@
+const fs = require('node:fs'), assert = require('node:assert/strict');
+const WebSocket = require('D:/Đồ án cuối kì/frontend/node_modules/ws');
+(async () => {
+  const fixture = JSON.parse(fs.readFileSync(__dirname+'/fixture.json','utf8'));
+  const tabs = await (await fetch('http://127.0.0.1:9258/json')).json();
+  const ws = new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);
+  await new Promise((resolve,reject)=>{ws.once('open',resolve);ws.once('error',reject)});
+  let sequence=0; const pending=new Map(), errors=[];
+  ws.on('message',data=>{
+    const m=JSON.parse(data);
+    if(m.method==='Runtime.exceptionThrown') errors.push(m.params.exceptionDetails.text);
+    if(m.id){const item=pending.get(m.id);pending.delete(m.id);m.error?item.reject(m.error):item.resolve(m.result)}
+  });
+  const send=(method,params={})=>new Promise((resolve,reject)=>{
+    const id=++sequence, timer=setTimeout(()=>reject(Error('Timeout '+method)),20000);
+    pending.set(id,{resolve:v=>{clearTimeout(timer);resolve(v)},reject:e=>{clearTimeout(timer);reject(e)}});
+    ws.send(JSON.stringify({id,method,params}));
+  });
+  const evaluate=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value};
+  const delay=ms=>new Promise(r=>setTimeout(r,ms));
+  const wait=async expression=>{for(let i=0;i<150;i++){if(await evaluate(expression))return;await delay(100)}throw Error('Timeout '+expression)};
+  const go=async path=>{await send('Page.navigate',{url:'http://127.0.0.1:5056'+path});await delay(500);await wait('document.readyState==="complete"')};
+  const lang=async code=>{await evaluate(`document.querySelector('.user-language-selector button[value="${code}"]').click()`);await delay(400);await wait(`document.documentElement.lang==='${code}' && document.readyState==='complete'`)};
+  const shot=async name=>fs.writeFileSync(__dirname+'/'+name+'.png',Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
+  const audit=async()=>assert.equal(await evaluate('/vnpay|payment|thanh toán/i.test(document.body.innerText)'),false,'no payment UI');
+  await send('Page.enable');await send('Runtime.enable');await send('Network.enable');await send('Network.clearBrowserCookies');
+  // The isolated browser is offline for third-party UI libraries. Supply icons locally as empty placeholders.
+  await send('Page.addScriptToEvaluateOnNewDocument',{source:'window.lucide={createIcons(){}};'});
+  await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1050,deviceScaleFactor:1,mobile:false});
+  const order='/order-booking?tourCode='+fixture.code+'&departureId='+fixture.departureId;
+  await go(order);await audit();
+  assert.equal(await evaluate('document.querySelectorAll(".stepper .step").length'),2);
+  assert.equal(await evaluate('document.querySelector("#submit-booking").textContent.trim()'),'Complete booking');
+  await shot('booking-en-desktop');
+  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+  await lang('vi');await audit();
+  assert.equal(await evaluate('document.querySelector("#submit-booking").textContent.trim()'),'Hoàn tất đặt tour');
+  assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth'),true,'mobile order fits');
+  await shot('booking-vi-mobile');
+  await evaluate(`(()=>{const values={'Input.ContactFullName':'Booking Browser','Input.ContactEmail':'browser@example.invalid','Input.ContactPhone':'0901234567','Input.ContactAddress':'Fixture address','Input.Passengers[0].FullName':'Fixture Passenger','Input.Passengers[0].DateOfBirth':'1990-01-01'};for(const [name,value] of Object.entries(values)){const node=document.getElementsByName(name)[0];if(!node)throw Error('Missing '+name);node.value=value;node.dispatchEvent(new Event('change',{bubbles:true}));}document.querySelector('[name="Input.AgreeToPolicy"]').checked=true;})()`);
+  assert.equal(await evaluate('document.getElementById("booking-order-form").checkValidity()'),true);
+  await evaluate('document.querySelector("#submit-booking").click()');
+  await wait('!!document.querySelector(".booking-complete") && document.readyState==="complete"');
+  await audit();
+  assert.equal(await evaluate('document.querySelector(".booking-complete").dataset.bookingStatus'),'CONFIRMED');
+  assert.equal(await evaluate('document.querySelector(".booking-complete h1").textContent'),'Đặt tour thành công');
+  assert.equal(await evaluate('document.querySelectorAll("dialog,[role=dialog],[data-payment-seconds]").length'),0);
+  assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth'),true,'mobile receipt fits');
+  await shot('booking-success-vi-mobile');
+  await lang('en');await audit();
+  assert.equal(await evaluate('document.querySelector(".booking-complete h1").textContent'),'Booking successful');
+  await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
+  await shot('booking-success-en-desktop');
+  await go('/admin/login?returnUrl=/admin/bookings');
+  await evaluate(`document.querySelector('[name=Email]').value='admin@example.invalid';document.querySelector('[name=Password]').value='FixtureAa1!';document.querySelector('.auth-form button[type=submit]').click()`);
+  await wait('!!document.querySelector(".booking-table") && document.readyState==="complete"');
+  await audit();
+  assert.equal(await evaluate('!!document.querySelector("a[href=\\"/admin/payments\\"]")'),false);
+  await shot('admin-bookings-en-desktop');
+  assert.deepEqual(errors,[],'no browser script exceptions');
+  console.log('PASS browser: two-step EN/VI booking, direct confirmed receipt, no payment UI/modal, desktop/mobile and admin listing');
+  await send('Browser.close');
+  await fetch('http://127.0.0.1:5056/__fixture/stop',{method:'POST'});
+})().catch(error=>{console.error(error);process.exit(1)});

@@ -5,7 +5,6 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.RateLimiting;
 using System.Threading.RateLimiting;
 using TourismMvc.Security;
-using TourismMvc.Payments;
 using TourismMvc.Localization;
 using Microsoft.AspNetCore.Localization;
 
@@ -13,19 +12,7 @@ using Microsoft.AspNetCore.Localization;
 AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Configuration.AddJsonFile("appsettings.Vnpay.json", optional: false)
-    .AddJsonFile($"appsettings.Vnpay.{builder.Environment.EnvironmentName}.local.json", optional: true)
-    .AddEnvironmentVariables().AddCommandLine(args);
-builder.Services.Configure<VnpayOptions>(builder.Configuration.GetSection("Vnpay"));
 builder.Services.AddSingleton(TimeProvider.System);
-builder.Services.AddHttpClient<VnpayQueryClient>(client =>
-{
-    client.Timeout = TimeSpan.FromSeconds(10);
-    // The Sandbox API rejects requests without an identifying User-Agent with HTTP 403.
-    client.DefaultRequestHeaders.UserAgent.ParseAdd("TourismMvc/1.0");
-});
-builder.Services.AddScoped<IVnpayPaymentService, VnpayPaymentService>();
-builder.Services.AddHostedService<VnpayReconciliationWorker>();
 
 // Add services to the container.
 builder.Services.AddSingleton<UserTranslationCatalog>();

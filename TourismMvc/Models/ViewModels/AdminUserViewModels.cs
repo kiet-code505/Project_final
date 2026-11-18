@@ -50,7 +50,7 @@ public class AdminUserBookingRow
     public int TotalPassengers { get; set; }
     public decimal TotalPrice { get; set; }
     public BookingStatus Status { get; set; }
-    public string StatusLabel => Status switch { BookingStatus.PAID => "Đã thanh toán", BookingStatus.CANCELLED => "Đã hủy", BookingStatus.PENDING_PAYMENT => "Chờ thanh toán", BookingStatus.EXPIRED => "Hết hạn thanh toán", _ => "Chờ xác nhận" };
+    public string StatusLabel => Status == BookingStatus.CANCELLED ? "Đã hủy" : "Đã xác nhận";
 }
 
 public class AdminUserDetailsViewModel

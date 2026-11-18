@@ -5,7 +5,7 @@ else
 {
     <p class="detail-muted">@Model.TemplateName</p>
     <div class="detail-policy-grid">
-        @foreach (var item in new[] { (L["Giá tour bao gồm"], Model.TourPriceIncludes), (L["Giá tour không bao gồm"], Model.TourPriceExcludes), (L["Điều kiện thanh toán"], Model.PaymentConditions), (L["Điều kiện hủy tour"], Model.CancellationRules) })
+        @foreach (var item in new[] { (L["Giá tour bao gồm"], Model.TourPriceIncludes), (L["Giá tour không bao gồm"], Model.TourPriceExcludes), (L["Điều kiện hủy tour"], Model.CancellationRules) })
         { <details><summary>@item.Item1 <i data-lucide="chevron-down"></i></summary><div data-rich-text>@(string.IsNullOrWhiteSpace(item.Item2) ? L["Đang cập nhật"] : item.Item2)</div></details> }
         @if (Model.Contact != null && Model.Contact.IsDeleted != true)
         { <details><summary>@L["Liên hệ & hỗ trợ"] <i data-lucide="chevron-down"></i></summary><div class="branch-contact"><strong>@Model.Contact.BranchName</strong><p>@Model.Contact.Address</p><p>Hotline: <a href="tel:@Model.Contact.Phone">@Model.Contact.Phone</a></p><p>Email: <a href="mailto:@Model.Contact.Email">@Model.Contact.Email</a></p></div></details> }

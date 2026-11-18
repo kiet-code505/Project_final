@@ -50,5 +50,5 @@ public sealed class UserText(UserTranslationCatalog catalog, IHttpContextAccesso
         return source;
     }
     public string ClientJson => JsonSerializer.Serialize(catalog.English);
-    public static bool IsUserRequest(HttpContext context) => !context.Request.Path.StartsWithSegments("/payment/vnpay/ipn");
+    public static bool IsUserRequest(HttpContext context) => true;
 }

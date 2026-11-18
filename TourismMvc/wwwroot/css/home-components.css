@@ -1799,7 +1799,7 @@
   flex-shrink: 0;
 }
 .home-footer {
-  /* ── Middle section: Payment + Social trên 1 hàng ── */
+  /* ── Middle section: Social trên 1 hàng ── */
 }
 .home-footer .middleSection {
   display: grid;
@@ -1828,41 +1828,12 @@
 .home-footer .blockTitle svg {
   color: #2563eb;
 }
-.home-footer .paymentBlock {
-  min-width: 0;
-}
-.home-footer .paymentLogos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.home-footer .paymentCard {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 84px;
-  height: 48px;
-  background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 8px 12px;
-  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
-}
-.home-footer .paymentCard img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  transition: transform 0.25s ease;
-}
-.home-footer .paymentCard:hover {
-  transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 10px 24px rgba(59, 130, 246, 0.25);
-  border-color: #3b82f6;
-}
-.home-footer .paymentCard:hover img {
-  transform: scale(1.08);
-}
+
+
+
+
+
+
 .home-footer {
   /* ── Social ── */
 }

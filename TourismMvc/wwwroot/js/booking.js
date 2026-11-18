@@ -88,6 +88,6 @@
         }
         submit.disabled = true; submit.textContent = tr('Đang gửi yêu cầu…');
     });
-    window.addEventListener('pageshow', () => { submit.disabled = !canBook; submit.textContent = tr('Đặt tour và thanh toán'); });
+    window.addEventListener('pageshow', () => { submit.disabled = !canBook; submit.textContent = tr('Hoàn tất đặt tour'); });
     update();
 })();

@@ -89,7 +89,6 @@ public class PolicyTemplateService(
             ContactId = p.ContactId,
             TourPriceIncludes = p.TourPriceIncludes,
             TourPriceExcludes = p.TourPriceExcludes,
-            PaymentConditions = p.PaymentConditions,
             CancellationRules = p.CancellationRules,
             AvailableBranches = branches
         };
@@ -111,7 +110,6 @@ public class PolicyTemplateService(
             ContactId = vm.ContactId,
             TourPriceIncludes = vm.TourPriceIncludes,
             TourPriceExcludes = vm.TourPriceExcludes,
-            PaymentConditions = vm.PaymentConditions,
             CancellationRules = vm.CancellationRules
         };
 
@@ -141,7 +139,6 @@ public class PolicyTemplateService(
         policy.ContactId = vm.ContactId;
         policy.TourPriceIncludes = vm.TourPriceIncludes;
         policy.TourPriceExcludes = vm.TourPriceExcludes;
-        policy.PaymentConditions = vm.PaymentConditions;
         policy.CancellationRules = vm.CancellationRules;
 
         await db.SaveChangesAsync();
@@ -180,7 +177,6 @@ public class PolicyTemplateService(
         vm.TemplateName = vm.TemplateName?.Trim() ?? "";
         vm.TourPriceIncludes = string.IsNullOrWhiteSpace(vm.TourPriceIncludes) ? null : vm.TourPriceIncludes.Trim();
         vm.TourPriceExcludes = string.IsNullOrWhiteSpace(vm.TourPriceExcludes) ? null : vm.TourPriceExcludes.Trim();
-        vm.PaymentConditions = string.IsNullOrWhiteSpace(vm.PaymentConditions) ? null : vm.PaymentConditions.Trim();
         vm.CancellationRules = string.IsNullOrWhiteSpace(vm.CancellationRules) ? null : vm.CancellationRules.Trim();
     }
 

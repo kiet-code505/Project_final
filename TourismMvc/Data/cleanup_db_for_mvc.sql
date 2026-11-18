@@ -66,16 +66,16 @@ ALTER TABLE branch_contacts
     DROP COLUMN IF EXISTS update_at;
 
 -- ---------------------------------------------------------------------
--- 3. ĐỒNG BỘ ENUM BookingStatus (MVC chỉ có PENDING_CONFIRMATION | PAID | CANCELLED)
+-- 3. ĐỒNG BỘ ENUM BookingStatus (CONFIRMED | CANCELLED)
 --    Dữ liệu cũ có giá trị khác sẽ làm EF Core ném lỗi khi đọc.
 -- ---------------------------------------------------------------------
-UPDATE bookings SET booking_status = 'PENDING_CONFIRMATION'
- WHERE booking_status IN ('PENDING_PAYMENT', 'OVERDUE_PAYMENT', 'PENDING_REVIEW') OR booking_status IS NULL;
-UPDATE bookings SET booking_status = 'PAID'      WHERE booking_status = 'REVIEWED';
-UPDATE bookings SET booking_status = 'CANCELLED' WHERE booking_status = 'PENDING_REFUND';
-
 ALTER TABLE bookings DROP CONSTRAINT IF EXISTS bookings_booking_status_check;
+UPDATE bookings SET booking_status = CASE
+    WHEN booking_status IN ('CANCELLED', 'EXPIRED', 'PENDING_REFUND') THEN 'CANCELLED'
+    ELSE 'CONFIRMED'
+END;
+ALTER TABLE bookings ALTER COLUMN booking_status SET DEFAULT 'CONFIRMED';
 ALTER TABLE bookings ADD  CONSTRAINT bookings_booking_status_check
-    CHECK (booking_status IN ('PENDING_CONFIRMATION', 'PAID', 'CANCELLED'));
+    CHECK (booking_status IN ('CONFIRMED', 'CANCELLED'));
 
 COMMIT;

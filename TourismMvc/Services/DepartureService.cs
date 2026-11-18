@@ -37,7 +37,7 @@ public partial class DepartureService(AppDbContext db, TimeProvider clock) : IDe
         filter.ActiveCount = await query.CountAsync(d => d.Status == true);
         filter.AvailableSlots = await query.SumAsync(d => (int?)d.AvailableSlots) ?? 0;
         filter.BookedSlots = await query.SelectMany(d => d.Bookings)
-            .Where(b => b.BookingStatus != BookingStatus.CANCELLED && b.BookingStatus != BookingStatus.EXPIRED)
+            .Where(b => b.BookingStatus != BookingStatus.CANCELLED)
             .SumAsync(b => b.ReservedSeats ?? (int?)b.TotalPassengers) ?? 0;
         filter.Page = Math.Clamp(filter.Page, 1, filter.TotalPages);
         var ordered = filter.NewestFirst
@@ -52,7 +52,7 @@ public partial class DepartureService(AppDbContext db, TimeProvider clock) : IDe
                 Duration = d.Tour == null ? "" : d.Tour.Duration,
                 DepartureDate = d.DepartureDate, Active = d.Status == true,
                 AvailableSlots = d.AvailableSlots,
-                BookedSlots = d.Bookings.Where(b => b.BookingStatus != BookingStatus.CANCELLED && b.BookingStatus != BookingStatus.EXPIRED)
+                BookedSlots = d.Bookings.Where(b => b.BookingStatus != BookingStatus.CANCELLED)
                     .Sum(b => b.ReservedSeats ?? (int?)b.TotalPassengers) ?? 0,
                 LowestPrice = d.Pricings.Where(p => p.PassengerType == PassengerType.ADULT)
                     .Select(p => (decimal?)(p.SalePrice ?? p.OriginalPrice)).Min(),
@@ -70,7 +70,7 @@ public partial class DepartureService(AppDbContext db, TimeProvider clock) : IDe
             .Include(d => d.PolicyTemplate).Include(d => d.Pricings).Include(d => d.Transports)
             .AsSplitQuery().SingleOrDefaultAsync(d => d.DepartureID == id);
         if (departure == null) return null;
-        var booked = await db.Bookings.Where(b => b.DepartureId == id && b.BookingStatus != BookingStatus.CANCELLED && b.BookingStatus != BookingStatus.EXPIRED)
+        var booked = await db.Bookings.Where(b => b.DepartureId == id && b.BookingStatus != BookingStatus.CANCELLED)
             .SumAsync(b => b.ReservedSeats ?? (int?)b.TotalPassengers) ?? 0;
         return new DepartureDetailViewModel { Departure = departure, BookedSlots = booked };
     }
