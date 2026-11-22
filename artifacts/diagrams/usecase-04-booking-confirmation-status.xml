@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" pages="1">
+  <diagram id="booking-confirmation-status" name="Booking Confirmation and Status">
+    <mxGraphModel dx="1450" dy="930" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1450" pageHeight="930" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="boundary" value="Booking Confirmation and Status" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;verticalAlign=top;align=center;spacingTop=20;fontFamily=Arial;fontSize=18;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="230" y="60" width="1140" height="760" />
+        </mxCell>
+        <mxCell id="guest" value="Guest" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=0;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="65" y="250" width="55" height="100" />
+        </mxCell>
+        <mxCell id="customer" value="Customer" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=0;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;fontFamily=Arial;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="65" y="570" width="55" height="100" />
+        </mxCell>
+        <mxCell id="view" value="View Booking Confirmation&#10;and Status" style="ellipse;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="380" y="390" width="330" height="110" />
+        </mxCell>
+        <mxCell id="verify" value="Verify Booking&#10;Access" style="ellipse;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="980" y="400" width="270" height="90" />
+        </mxCell>
+        <mxCell id="guest-view" value="" style="edgeStyle=none;html=0;strokeColor=#000000;strokeWidth=1.5;startArrow=none;fontFamily=Arial;fontSize=18;fontSize=16;labelBackgroundColor=#ffffff;endArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.3;" edge="1" parent="1" source="guest" target="view">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="customer-view" value="" style="edgeStyle=none;html=0;strokeColor=#000000;strokeWidth=1.5;startArrow=none;fontFamily=Arial;fontSize=18;fontSize=16;labelBackgroundColor=#ffffff;endArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.7;" edge="1" parent="1" source="customer" target="view">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="view-verify" value="«include»" style="edgeStyle=none;html=0;strokeColor=#000000;strokeWidth=1.5;startArrow=none;fontFamily=Arial;fontSize=18;fontSize=16;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="view" target="verify">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="preconditions" value="Precondition:&#10;A booking has already been created.&#10;The booking code must identify an existing booking." style="shape=note;whiteSpace=wrap;html=0;size=18;fillColor=#fff2cc;strokeColor=#b7a361;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="320" y="150" width="540" height="120" />
+        </mxCell>
+        <mxCell id="access-note" value="Access rules:&#10;Customer: the booking is linked to their signed-in account.&#10;Guest: the browser has a valid receipt for this guest booking.&#10;Knowing the booking code alone does not grant access." style="shape=note;whiteSpace=wrap;html=0;size=18;fillColor=#fff2cc;strokeColor=#b7a361;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="920" y="150" width="390" height="195" />
+        </mxCell>
+        <mxCell id="contents" value="The confirmation page shows:&#10;Booking code, booking status, tour, departure date,&#10;passenger count, total price and contact information.&#10;&#10;Current statuses: CONFIRMED or CANCELLED." style="shape=note;whiteSpace=wrap;html=0;size=18;fillColor=#fff2cc;strokeColor=#b7a361;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="320" y="590" width="620" height="170" />
+        </mxCell>
+        <mxCell id="flow-note" value="After successful booking:&#10;The booking is CONFIRMED and seats are reserved.&#10;&#10;An authorized administrator may cancel an eligible booking.&#10;The customer/guest page displays its current status." style="shape=note;whiteSpace=wrap;html=0;size=18;fillColor=#fff2cc;strokeColor=#b7a361;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="990" y="580" width="320" height="195" />
+        </mxCell>
+        <mxCell id="caption" value="Figure X: Use Case Diagram for Booking Confirmation and Status" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=18;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="230" y="850" width="1140" height="40" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -50,9 +50,13 @@ public class PublicTourSearchService(AppDbContext db) : IPublicTourSearchService
             EndLocation = t.EndLocation == null ? "" : t.EndLocation.LocationName,
             ImageUrl = t.Images.OrderByDescending(i => i.IsMainImage).ThenBy(i => i.SortOrder).ThenBy(i => i.ImageID)
                 .Select(i => i.ImageURL).FirstOrDefault(),
-            Price = t.Departures.Where(d => d.Status == true && d.IsDeleted != true && d.DepartureDate >= today && d.AvailableSlots > 0)
-                .SelectMany(d => d.Pricings).Where(p => p.PassengerType == PassengerType.ADULT)
-                .Select(p => (decimal?)(p.SalePrice ?? p.OriginalPrice)).Min(),
+            Price = t.Departures
+                .Where(d => d.Status == true && d.IsDeleted != true
+                    && d.DepartureDate >= today && d.AvailableSlots > 0)
+                .SelectMany(d => d.Pricings)
+                .Where(p => p.PassengerType == PassengerType.ADULT)
+                .Select(p => (decimal?)(p.SalePrice ?? p.OriginalPrice))
+                .Min(),
             DepartureDate = t.Departures.Where(d => d.Status == true && d.IsDeleted != true && d.DepartureDate >= today && d.AvailableSlots > 0)
                 .OrderBy(d => d.DepartureDate).Select(d => (DateTime?)d.DepartureDate).FirstOrDefault()
         });

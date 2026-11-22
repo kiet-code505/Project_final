@@ -1,0 +1,176 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" pages="1">
+  <diagram id="booking-module-no-payment" name="Booking Module">
+    <mxGraphModel dx="1300" dy="1040" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="1040" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Booking Module" style="text;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=25;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="70" y="25" width="1160" height="40" />
+        </mxCell>
+        <mxCell id="user" value="User" style="swimlane;html=0;horizontal=1;startSize=40;rounded=0;collapsible=0;container=1;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="70" y="100" width="280" height="130" />
+        </mxCell>
+        <mxCell id="user-field-0" value="+ UserID: int" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="user">
+          <mxGeometry as="geometry" x="0" y="40" width="280" height="30" />
+        </mxCell>
+        <mxCell id="user-field-1" value="+ FullName: string" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="user">
+          <mxGeometry as="geometry" x="0" y="70" width="280" height="30" />
+        </mxCell>
+        <mxCell id="user-field-2" value="+ Email: string" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="user">
+          <mxGeometry as="geometry" x="0" y="100" width="280" height="30" />
+        </mxCell>
+        <mxCell id="departure" value="TourDeparture" style="swimlane;html=0;horizontal=1;startSize=40;rounded=0;collapsible=0;container=1;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="480" y="100" width="350" height="130" />
+        </mxCell>
+        <mxCell id="departure-field-0" value="+ DepartureID: int" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="departure">
+          <mxGeometry as="geometry" x="0" y="40" width="350" height="30" />
+        </mxCell>
+        <mxCell id="departure-field-1" value="+ DepartureDate: DateTime" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="departure">
+          <mxGeometry as="geometry" x="0" y="70" width="350" height="30" />
+        </mxCell>
+        <mxCell id="departure-field-2" value="+ AvailableSlots: int" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="departure">
+          <mxGeometry as="geometry" x="0" y="100" width="350" height="30" />
+        </mxCell>
+        <mxCell id="booking" value="Booking" style="swimlane;html=0;horizontal=1;startSize=40;rounded=0;collapsible=0;container=1;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="420" y="340" width="370" height="520" />
+        </mxCell>
+        <mxCell id="booking-field-0" value="+ BookingID: int" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="booking">
+          <mxGeometry as="geometry" x="0" y="40" width="370" height="30" />
+        </mxCell>
+        <mxCell id="booking-field-1" value="+ BookingCode: string" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="booking">
+          <mxGeometry as="geometry" x="0" y="70" width="370" height="30" />
+        </mxCell>
+        <mxCell id="booking-field-2" value="+ BookingDate: DateTime" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="booking">
+          <mxGeometry as="geometry" x="0" y="100" width="370" height="30" />
+        </mxCell>
+        <mxCell id="booking-field-3" value="+ ContactEmail: string" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="booking">
+          <mxGeometry as="geometry" x="0" y="130" width="370" height="30" />
+        </mxCell>
+        <mxCell id="booking-field-4" value="+ ContactFullName: string" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="booking">
+          <mxGeometry as="geometry" x="0" y="160" width="370" height="30" />
+        </mxCell>
+        <mxCell id="booking-field-5" value="+ ContactPhone: string" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="booking">
+          <mxGeometry as="geometry" x="0" y="190" width="370" height="30" />
+        </mxCell>
+        <mxCell id="booking-field-6" value="+ ContactAddress: string" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="booking">
+          <mxGeometry as="geometry" x="0" y="220" width="370" height="30" />
+        </mxCell>
+        <mxCell id="booking-field-7" value="+ CustomerNote: string?" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="booking">
+          <mxGeometry as="geometry" x="0" y="250" width="370" height="30" />
+        </mxCell>
+        <mxCell id="booking-field-8" value="+ TotalPassengers: int" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="booking">
+          <mxGeometry as="geometry" x="0" y="280" width="370" height="30" />
+        </mxCell>
+        <mxCell id="booking-field-9" value="+ SubtotalPrice: decimal" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="booking">
+          <mxGeometry as="geometry" x="0" y="310" width="370" height="30" />
+        </mxCell>
+        <mxCell id="booking-field-10" value="+ TotalPrice: decimal" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="booking">
+          <mxGeometry as="geometry" x="0" y="340" width="370" height="30" />
+        </mxCell>
+        <mxCell id="booking-field-11" value="+ BookingStatus: BookingStatus" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="booking">
+          <mxGeometry as="geometry" x="0" y="370" width="370" height="30" />
+        </mxCell>
+        <mxCell id="booking-field-12" value="+ ReservedSeats: int?" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="booking">
+          <mxGeometry as="geometry" x="0" y="400" width="370" height="30" />
+        </mxCell>
+        <mxCell id="booking-field-13" value="+ SeatsReleased: bool" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="booking">
+          <mxGeometry as="geometry" x="0" y="430" width="370" height="30" />
+        </mxCell>
+        <mxCell id="booking-field-14" value="+ DepartureId: int" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="booking">
+          <mxGeometry as="geometry" x="0" y="460" width="370" height="30" />
+        </mxCell>
+        <mxCell id="booking-field-15" value="+ UserId: int?" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="booking">
+          <mxGeometry as="geometry" x="0" y="490" width="370" height="30" />
+        </mxCell>
+        <mxCell id="passenger" value="BookingPassenger" style="swimlane;html=0;horizontal=1;startSize=40;rounded=0;collapsible=0;container=1;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="900" y="510" width="330" height="250" />
+        </mxCell>
+        <mxCell id="passenger-field-0" value="+ BookingPassengerID: int" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="passenger">
+          <mxGeometry as="geometry" x="0" y="40" width="330" height="30" />
+        </mxCell>
+        <mxCell id="passenger-field-1" value="+ FullName: string" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="passenger">
+          <mxGeometry as="geometry" x="0" y="70" width="330" height="30" />
+        </mxCell>
+        <mxCell id="passenger-field-2" value="+ Gender: string" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="passenger">
+          <mxGeometry as="geometry" x="0" y="100" width="330" height="30" />
+        </mxCell>
+        <mxCell id="passenger-field-3" value="+ DateOfBirth: DateOnly" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="passenger">
+          <mxGeometry as="geometry" x="0" y="130" width="330" height="30" />
+        </mxCell>
+        <mxCell id="passenger-field-4" value="+ PassengerType: string" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="passenger">
+          <mxGeometry as="geometry" x="0" y="160" width="330" height="30" />
+        </mxCell>
+        <mxCell id="passenger-field-5" value="+ BasePrice: decimal" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="passenger">
+          <mxGeometry as="geometry" x="0" y="190" width="330" height="30" />
+        </mxCell>
+        <mxCell id="passenger-field-6" value="+ BookingId: int" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="passenger">
+          <mxGeometry as="geometry" x="0" y="220" width="330" height="30" />
+        </mxCell>
+        <mxCell id="status" value="«enumeration»&#10;BookingStatus" style="swimlane;html=0;horizontal=1;startSize=60;rounded=0;collapsible=0;container=1;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="70" y="570" width="230" height="120" />
+        </mxCell>
+        <mxCell id="status-field-0" value="CONFIRMED" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="status">
+          <mxGeometry as="geometry" x="0" y="60" width="230" height="30" />
+        </mxCell>
+        <mxCell id="status-field-1" value="CANCELLED" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=10;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=14;" vertex="1" parent="status">
+          <mxGeometry as="geometry" x="0" y="90" width="230" height="30" />
+        </mxCell>
+        <mxCell id="user-bookings" value="" style="edgeStyle=none;html=0;strokeColor=#000000;strokeWidth=1;startArrow=none;endArrow=none;exitX=0.5;exitY=1;entryX=0;entryY=0.23076923076923078;" edge="1" parent="1" source="user" target="booking">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="210" y="460" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="departure-bookings" value="" style="edgeStyle=none;html=0;strokeColor=#000000;strokeWidth=1;startArrow=none;endArrow=none;exitX=0.5;exitY=1;entryX=0.6351351351351351;entryY=0;" edge="1" parent="1" source="departure" target="booking">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="booking-passengers" value="" style="edgeStyle=none;html=0;strokeColor=#000000;strokeWidth=1;startArrow=none;endArrow=none;exitX=1;exitY=0.5576923076923077;entryX=0;entryY=0.48;" edge="1" parent="1" source="booking" target="passenger">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="booking-status" value="" style="edgeStyle=none;html=0;strokeColor=#000000;strokeWidth=1;startArrow=none;endArrow=open;endFill=0;dashed=1;dashPattern=4 4;exitX=0;exitY=0.8461538461538461;entryX=1;entryY=0.5;" edge="1" parent="1" source="booking" target="status">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="350" y="780" />
+              <mxPoint x="350" y="630" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="user-one" value="0..1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=none;fontFamily=Arial;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="220" y="235" width="50" height="25" />
+        </mxCell>
+        <mxCell id="user-many" value="0..*" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=none;fontFamily=Arial;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="365" y="430" width="50" height="25" />
+        </mxCell>
+        <mxCell id="places" value="places" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=none;fontFamily=Arial;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="220" y="375" width="65" height="25" />
+        </mxCell>
+        <mxCell id="departure-one" value="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=none;fontFamily=Arial;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="665" y="235" width="35" height="25" />
+        </mxCell>
+        <mxCell id="departure-many" value="0..*" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=none;fontFamily=Arial;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="665" y="308" width="50" height="25" />
+        </mxCell>
+        <mxCell id="bookings-label" value="bookings" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=none;fontFamily=Arial;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="665" y="270" width="80" height="25" />
+        </mxCell>
+        <mxCell id="booking-one" value="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=none;fontFamily=Arial;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="795" y="600" width="35" height="25" />
+        </mxCell>
+        <mxCell id="passenger-many" value="0..*" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=none;fontFamily=Arial;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="847" y="600" width="50" height="25" />
+        </mxCell>
+        <mxCell id="passengers-label" value="passengers" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=none;fontFamily=Arial;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="790" y="640" width="110" height="25" />
+        </mxCell>
+        <mxCell id="uses-label" value="uses" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=none;fontFamily=Arial;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="325" y="695" width="50" height="25" />
+        </mxCell>
+        <mxCell id="note" value="User and TourDeparture show only the attributes relevant to this module.&#10;Multiplicity 0..* reflects the data model; a valid booking requires at least one passenger." style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="70" y="925" width="1160" height="60" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
