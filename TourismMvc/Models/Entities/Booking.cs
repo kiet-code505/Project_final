@@ -18,6 +18,8 @@ public class Booking
 
     [Column("total_passengers")] public int TotalPassengers { get; set; }
     [Column("subtotal_price")] public decimal SubtotalPrice { get; set; }
+    [Column("tax_rate", TypeName = "numeric(5,4)")] public decimal TaxRate { get; set; }
+    [Column("tax_amount", TypeName = "numeric(19,0)")] public decimal TaxAmount { get; set; }
     [Column("total_price")] public decimal TotalPrice { get; set; }
     [Column("booking_status")] public BookingStatus BookingStatus { get; set; } = BookingStatus.CONFIRMED;
     [Column("reserved_seats")] public int? ReservedSeats { get; set; }

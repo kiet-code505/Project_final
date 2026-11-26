@@ -71,7 +71,7 @@ body.user-home { margin: 0; color: #172033; background: #fff; font: 15px/1.6 'Be
     .user-header nav { gap: 14px; }
     .user-header nav [aria-disabled], .user-phone { display: none; }
     .home-banner .content { grid-template-columns: minmax(0, 1.6fr) minmax(230px, .8fr); column-gap: 30px; }
-    .home-banner .searchBox { grid-template-columns: minmax(0, 1.2fr) minmax(170px, .8fr) 70px; }
+    .home-banner .searchBox { grid-template-columns: minmax(0, 1.2fr) minmax(170px, .8fr); }
     .home-banner .inputGroup { padding: 0 14px; }
 }
 @media (max-width: 900px) {

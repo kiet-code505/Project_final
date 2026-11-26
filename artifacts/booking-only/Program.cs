@@ -20,7 +20,26 @@ var root = Path.GetFullPath(Path.Combine(Directory.GetCurrentDirectory(), "Touri
 var config = new ConfigurationBuilder().SetBasePath(root).AddJsonFile("appsettings.json").AddJsonFile("appsettings.Development.json", true).Build();
 var connection = new NpgsqlConnectionStringBuilder(config.GetConnectionString("Default"));
 var migration = await File.ReadAllTextAsync(Path.Combine(root,"Data/booking_confirmed.sql"));
+var taxMigration = await File.ReadAllTextAsync(Path.Combine(root,"Data/booking_tax.sql"));
 void Check(bool ok, string message) { if (!ok) throw new Exception(message); Console.WriteLine("PASS " + message); }
+
+
+Check(BookingTax.Rate == 0.05m && BookingTax.Calculate(5000000m) == 250000m, "5 percent tax on subtotal");
+Check(BookingTax.Calculate(0m) == 0m && BookingTax.Calculate(2010m) == 101m && BookingTax.Calculate(2009m) == 100m, "tax rounds once to whole dong, half away from zero");
+const string amountDigestSql = "SELECT md5(coalesce(string_agg(bookingid::text || ':' || subtotal_price::text || ':' || total_price::text, '|' ORDER BY bookingid), '')) FROM bookings";
+if (args.Contains("--upgrade-tax"))
+{
+    await using var live = new NpgsqlConnection(connection.ConnectionString);
+    await live.OpenAsync();
+    await using var digest = new NpgsqlCommand(amountDigestSql, live);
+    var before = (string)(await digest.ExecuteScalarAsync())!;
+    await using (var command = new NpgsqlCommand(taxMigration, live)) await command.ExecuteNonQueryAsync();
+    Check((string)(await digest.ExecuteScalarAsync())! == before, "tax schema upgrade preserves all historical subtotals and totals");
+    await using var columns = new NpgsqlCommand("SELECT count(*)::int FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = 'bookings' AND column_name IN ('tax_rate', 'tax_amount')", live);
+    Check((int)(await columns.ExecuteScalarAsync())! == 2, "both tax columns available");
+    Console.WriteLine("Tax schema upgraded; existing booking amounts unchanged.");
+    return;
+}
 
 if (args.Contains("--upgrade"))
 {
@@ -48,6 +67,7 @@ try
     await using var db = new AppDbContext(options);
     await db.Database.ExecuteSqlRawAsync(db.Database.GenerateCreateScript());
     await db.Database.ExecuteSqlRawAsync(migration);
+    await db.Database.ExecuteSqlRawAsync(taxMigration);
     var branch = new BranchContact { BranchName = "Isolated branch", Phone = "0901234567", Email = "branch@example.invalid", Address = "Fixture address" };
     var policy = new PolicyTemplate { TemplateName = "Isolated policy", Contact = branch, CancellationRules = "Fixture cancellation terms" };
     var north = new Location { LocationName = "Hà Nội", Slug = "fixture-north", Region = Region.NORTH };
@@ -99,7 +119,7 @@ try
     async Task<string> Page(HttpClient c, string path) { var r = await c.GetAsync(path); var body = await r.Content.ReadAsStringAsync(); Check(r.IsSuccessStatusCode,path+(r.IsSuccessStatusCode?"":" "+body)); return body; }
     string OrderUrl(int id) => "/order-booking?tourCode=" + tour.TourCode + "&departureId=" + id;
     Dictionary<string,string> Form(string page, int id, params string[] types) {
-        var form = new Dictionary<string,string> { ["__RequestVerificationToken"] = Field(page,"__RequestVerificationToken"), ["Input.SubmissionToken"] = Field(page,"Input.SubmissionToken"), ["Input.TourCode"] = tour.TourCode, ["Input.DepartureId"] = id.ToString(), ["Input.ContactFullName"] = "Booking Fixture", ["Input.ContactEmail"] = "guest@example.invalid", ["Input.ContactPhone"] = "0901234567", ["Input.ContactAddress"] = "Fixture address", ["Input.AgreeToPolicy"] = "true", ["Input.TotalPrice"] = "1" };
+        var form = new Dictionary<string,string> { ["__RequestVerificationToken"] = Field(page,"__RequestVerificationToken"), ["Input.SubmissionToken"] = Field(page,"Input.SubmissionToken"), ["Input.TourCode"] = tour.TourCode, ["Input.DepartureId"] = id.ToString(), ["Input.ContactFullName"] = "Booking Fixture", ["Input.ContactEmail"] = "guest@example.invalid", ["Input.ContactPhone"] = "0901234567", ["Input.ContactAddress"] = "Fixture address", ["Input.AgreeToPolicy"] = "true", ["Input.TotalPrice"] = "1", ["Input.SubtotalPrice"] = "1", ["Input.TaxRate"] = "0", ["Input.TaxAmount"] = "0" };
         for (var i=0;i<types.Length;i++) {
             var prefix = $"Input.Passengers[{i}].";
             form[prefix+"PassengerType"] = types[i]; form[prefix+"FullName"] = "Fixture Passenger"; form[prefix+"Gender"] = "Nữ";
@@ -111,6 +131,20 @@ try
         var page = await Page(client,"/login");
         var login = await client.PostAsync("/login",new FormUrlEncodedContent(new Dictionary<string,string> { ["Email"] = email, ["Password"] = password, ["__RequestVerificationToken"] = Field(page,"__RequestVerificationToken") }));
         Check(login.StatusCode==HttpStatusCode.Redirect,"fixture sign-in "+email);
+    }
+    var quoteInfo = await new BookingOrderService(db, TimeProvider.System).GetInfoAsync(tour.TourCode, main.DepartureID);
+    var quoteModel = new BookingOrderViewModel { Info = quoteInfo!, Input = new BookingInputModel { Passengers = [new() { PassengerType = "ADULT" }, new() { PassengerType = "CHILD" }, new() { PassengerType = "INFANT" }] } };
+    Check(quoteInfo!.TaxRate == 0.05m && quoteModel.EstimatedSubtotal == 1600000m && quoteModel.EstimatedTax == 80000m && quoteModel.EstimatedTotal == 1680000m, "initial Razor view model includes the same tax and total as server booking");
+    var oldQuote = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(
+        quoteInfo.Departure.DepartureDate.ToString("O") + "|" + string.Join("|", quoteInfo.Prices.OrderBy(p => p.PassengerType).ThenBy(p => p.PricingID)
+            .Select(p => $"{p.PassengerType}:{p.OriginalPrice.ToString(System.Globalization.CultureInfo.InvariantCulture)}:{p.SalePrice?.ToString(System.Globalization.CultureInfo.InvariantCulture)}")))));
+    await using (var quoteDb = new AppDbContext(options))
+    {
+        var staleState = new Microsoft.AspNetCore.Mvc.ModelBinding.ModelStateDictionary();
+        var stale = await new BookingOrderService(quoteDb, TimeProvider.System).CreateAsync(
+            new BookingInputModel { TourCode = tour.TourCode, DepartureId = main.DepartureID },
+            new BookingSubmission("BK" + Guid.NewGuid().ToString("N")[..18], main.DepartureID, oldQuote, null, "tax-check"), staleState);
+        Check(stale == null && staleState.ErrorCount > 0 && !await quoteDb.Bookings.AnyAsync(), "pre-tax quote cannot create a booking without reviewing the new total");
     }
     using var guest = Client();
     var order = await Page(guest,OrderUrl(main.DepartureID));
@@ -125,12 +159,13 @@ try
     var result = await guest.PostAsync("/order-booking",new FormUrlEncodedContent(form));
     Check(result.StatusCode==HttpStatusCode.Redirect && result.Headers.Location!.OriginalString.StartsWith("/booking/complete/"),"booking goes directly to confirmation");
     var saved = await db.Bookings.AsNoTracking().Include(b=>b.Passengers).SingleAsync();
-    Check(saved.BookingStatus==BookingStatus.CONFIRMED && saved.TotalPrice==1600000 && saved.ReservedSeats==2 && saved.Passengers.Count==3,"immediate confirmation, server prices and infant seat handling");
+    Check(saved.BookingStatus==BookingStatus.CONFIRMED && saved.SubtotalPrice==1600000 && saved.TaxRate==0.05m && saved.TaxAmount==80000 && saved.TotalPrice==1680000 && saved.ReservedSeats==2 && saved.Passengers.Count==3,"immediate confirmation, server-authoritative subtotal, 5 percent tax and infant seat handling");
     Check(await db.Departures.Where(d=>d.DepartureID==main.DepartureID).Select(d=>d.AvailableSlots).SingleAsync()==3,"seats reserved once");
     var repeat = await guest.PostAsync("/order-booking",new FormUrlEncodedContent(form));
     Check(repeat.Headers.Location==result.Headers.Location && await db.Bookings.CountAsync()==1,"repeat submit is idempotent");
     var receipt = await Page(guest,result.Headers.Location!.OriginalString);
     Check(receipt.Contains("Booking successful") && receipt.Contains("Confirmed") && !Regex.IsMatch(receipt,"vnpay|payment|thanh toán",RegexOptions.IgnoreCase),"successful receipt has no payment dependencies");
+    Check(receipt.Contains("Tax (5%)") && receipt.Contains("80,000") && receipt.Contains("1,680,000"), "receipt shows stored tax and inclusive total");
     using var outsider = Client(); Check((await outsider.GetAsync(result.Headers.Location)).StatusCode==HttpStatusCode.NotFound,"receipt privacy preserved");
     foreach (var path in new[]{"/admin/payments","/payment/vnpay/return","/payment/vnpay/ipn",result.Headers.Location+"/status"})
         Check((await guest.GetAsync(path)).StatusCode==HttpStatusCode.NotFound,"removed endpoint "+path);
@@ -151,6 +186,7 @@ try
     Check(listing.Contains("Confirmed") && !Regex.IsMatch(listing,"vnpay|payment|thanh toán",RegexOptions.IgnoreCase),"admin listing and navigation have no payments");
     var details = await Page(staff,"/admin/bookings/"+saved.BookingID);
     Check(details.Contains("cancel-booking") && !details.Contains("confirm-booking") && !Regex.IsMatch(details,"vnpay|payment|thanh toán",RegexOptions.IgnoreCase),"admin details allow booking cancellation without payment confirmation");
+    Check(details.Contains("Tax (5%)") && details.Contains("80,000") && details.Contains("1,680,000"), "admin details show stored tax and inclusive total");
     var cancel = await Page(staff,"/admin/bookings/"+saved.BookingID+"/cancel");
     var cancellation = new Dictionary<string,string> { ["__RequestVerificationToken"] = Field(cancel,"__RequestVerificationToken"), ["ExpectedStatus"] = "CONFIRMED", ["ReturnUrl"] = "/admin/bookings" };
     var cancelled = await staff.PostAsync("/admin/bookings/"+saved.BookingID+"/cancel",new FormUrlEncodedContent(cancellation));
@@ -171,6 +207,16 @@ try
     await db.Database.ExecuteSqlRawAsync(migration); await db.Database.ExecuteSqlRawAsync(migration);
     Check(await db.Bookings.CountAsync()==initialCount && await db.Bookings.CountAsync(x=>x.BookingStatus==BookingStatus.CANCELLED)==1,"schema upgrade preserves records and cancelled states, supports repeat execution");
     Check(await db.Database.SqlQueryRaw<int>("SELECT count(*)::int AS \"Value\" FROM archived_gateway_history").SingleAsync()==1,"historical tables are retained");
+    // Test a temporary legacy table on this connection, without changing booking rows.
+    await db.Database.OpenConnectionAsync();
+    await db.Database.ExecuteSqlRawAsync("CREATE TEMP TABLE bookings AS SELECT bookingid, subtotal_price, total_price FROM bookings");
+    var legacyDigest = await db.Database.SqlQueryRaw<string>("SELECT md5(coalesce(string_agg(bookingid::text || ':' || subtotal_price::text || ':' || total_price::text, '|' ORDER BY bookingid), '')) AS \"Value\" FROM bookings").SingleAsync();
+    await db.Database.ExecuteSqlRawAsync(taxMigration);
+    await db.Database.ExecuteSqlRawAsync(taxMigration);
+    var migratedDigest = await db.Database.SqlQueryRaw<string>("SELECT md5(coalesce(string_agg(bookingid::text || ':' || subtotal_price::text || ':' || total_price::text, '|' ORDER BY bookingid), '')) AS \"Value\" FROM bookings").SingleAsync();
+    Check(legacyDigest == migratedDigest && await db.Database.SqlQueryRaw<int>("SELECT count(*)::int AS \"Value\" FROM bookings WHERE tax_rate <> 0 OR tax_amount <> 0").SingleAsync() == 0, "repeatable tax upgrade leaves historical amounts unchanged and defaults legacy tax to zero");
+    await db.Database.ExecuteSqlRawAsync("DROP TABLE pg_temp.bookings");
+    await db.Database.CloseConnectionAsync();
     await app.StopAsync();
     Console.WriteLine("All booking-only checks passed.");
 }

@@ -28,8 +28,13 @@ public partial class DepartureService
         if (d == null) return null;
         var model = new DepartureFormViewModel
         {
-            Id = id, Revision = d.UpdatedAt?.Ticks, TourId = d.TourId, DepartureDate = d.DepartureDate,
-            AvailableSlots = d.AvailableSlots, Status = d.Status == true, TourGuideInfo = d.TourGuideInfo,
+            Id = id,
+            Revision = d.UpdatedAt?.Ticks,
+            TourId = d.TourId,
+            DepartureDate = d.DepartureDate,
+            AvailableSlots = d.AvailableSlots,
+            Status = d.Status == true,
+            TourGuideInfo = d.TourGuideInfo,
             PolicyTemplateId = d.PolicyTemplateId
         };
         foreach (var price in model.Pricings)
@@ -41,9 +46,15 @@ public partial class DepartureService
         }
         model.Transports = d.Transports.OrderBy(t => t.Type).ThenBy(t => t.TransportID).Select(t => new DepartureTransportInput
         {
-            Type = t.Type, Enabled = true, VehicleType = t.VehicleType, VehicleName = t.VehicleName,
-            TransportCode = t.TransportCode, StartPoint = t.StartPoint, EndPoint = t.EndPoint,
-            DepartTime = t.DepartTime, ArrivalTime = t.ArrivalTime
+            Type = t.Type,
+            Enabled = true,
+            VehicleType = t.VehicleType,
+            VehicleName = t.VehicleName,
+            TransportCode = t.TransportCode,
+            StartPoint = t.StartPoint,
+            EndPoint = t.EndPoint,
+            DepartTime = t.DepartTime,
+            ArrivalTime = t.ArrivalTime
         }).ToList();
         foreach (var type in Enum.GetValues<TransportType>())
             if (!model.Transports.Any(t => t.Type == type)) model.Transports.Add(new() { Type = type });
@@ -90,13 +101,21 @@ public partial class DepartureService
             d.Status = model.Status; d.PolicyTemplateId = model.PolicyTemplateId; d.TourGuideInfo = model.TourGuideInfo.Trim();
             d.Pricings = model.Pricings.Where(p => p.OriginalPrice.HasValue).Select(p => new DeparturePricing
             {
-                PassengerType = p.PassengerType, AgeDescription = string.IsNullOrWhiteSpace(p.AgeDescription) ? DeparturePriceInput.DefaultAge(p.PassengerType) : p.AgeDescription.Trim(),
-                OriginalPrice = p.OriginalPrice!.Value, SalePrice = p.SalePrice
+                PassengerType = p.PassengerType,
+                AgeDescription = string.IsNullOrWhiteSpace(p.AgeDescription) ? DeparturePriceInput.DefaultAge(p.PassengerType) : p.AgeDescription.Trim(),
+                OriginalPrice = p.OriginalPrice!.Value,
+                SalePrice = p.SalePrice
             }).ToList();
             d.Transports = model.Transports.Where(t => t.Enabled).Select(t => new DepartureTransport
             {
-                Type = t.Type, VehicleType = t.VehicleType, VehicleName = t.VehicleName?.Trim(), TransportCode = t.TransportCode?.Trim(),
-                StartPoint = t.StartPoint?.Trim(), EndPoint = t.EndPoint?.Trim(), DepartTime = t.DepartTime, ArrivalTime = t.ArrivalTime
+                Type = t.Type,
+                VehicleType = t.VehicleType,
+                VehicleName = t.VehicleName?.Trim(),
+                TransportCode = t.TransportCode?.Trim(),
+                StartPoint = t.StartPoint?.Trim(),
+                EndPoint = t.EndPoint?.Trim(),
+                DepartTime = t.DepartTime,
+                ArrivalTime = t.ArrivalTime
             }).ToList();
             if (!id.HasValue) db.Departures.Add(d);
             // Force a revision update even when only pricing or transport has changed.
@@ -141,7 +160,9 @@ public partial class DepartureService
         var detail = await GetDetailAsync(id);
         return detail == null ? null : new DepartureCloneViewModel
         {
-            Id = id, TourName = detail.Departure.Tour?.TourName ?? "", OriginalDate = detail.Departure.DepartureDate,
+            Id = id,
+            TourName = detail.Departure.Tour?.TourName ?? "",
+            OriginalDate = detail.Departure.DepartureDate,
             AvailableSlots = detail.Departure.AvailableSlots + detail.BookedSlots
         };
     }
@@ -161,11 +182,24 @@ public partial class DepartureService
         var shift = model.NewDepartureDate!.Value - d.DepartureDate;
         var clone = new TourDeparture
         {
-            TourId = d.TourId, PolicyTemplateId = d.PolicyTemplateId, DepartureDate = model.NewDepartureDate.Value,
-            AvailableSlots = model.AvailableSlots!.Value, Status = true, TourGuideInfo = d.TourGuideInfo,
+            TourId = d.TourId,
+            PolicyTemplateId = d.PolicyTemplateId,
+            DepartureDate = model.NewDepartureDate.Value,
+            AvailableSlots = model.AvailableSlots!.Value,
+            Status = true,
+            TourGuideInfo = d.TourGuideInfo,
             Pricings = d.Pricings.Select(p => new DeparturePricing { PassengerType = p.PassengerType, AgeDescription = p.AgeDescription, OriginalPrice = p.OriginalPrice, SalePrice = p.SalePrice }).ToList(),
-            Transports = d.Transports.Select(t => new DepartureTransport { Type = t.Type, VehicleType = t.VehicleType, VehicleName = t.VehicleName, TransportCode = t.TransportCode,
-                StartPoint = t.StartPoint, EndPoint = t.EndPoint, DepartTime = t.DepartTime + shift, ArrivalTime = t.ArrivalTime + shift }).ToList()
+            Transports = d.Transports.Select(t => new DepartureTransport
+            {
+                Type = t.Type,
+                VehicleType = t.VehicleType,
+                VehicleName = t.VehicleName,
+                TransportCode = t.TransportCode,
+                StartPoint = t.StartPoint,
+                EndPoint = t.EndPoint,
+                DepartTime = t.DepartTime + shift,
+                ArrivalTime = t.ArrivalTime + shift
+            }).ToList()
         };
         db.Departures.Add(clone); await db.SaveChangesAsync(); await transaction.CommitAsync(); return clone.DepartureID;
     }

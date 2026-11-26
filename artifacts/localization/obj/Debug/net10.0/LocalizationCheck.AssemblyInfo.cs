@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LocalizationCheck")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+083df7f2f19253a17cb27bbdea9df1bc22f6c65b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c605aa829ee9105956e1b4985d7746b7a3ad232a")]
 [assembly: System.Reflection.AssemblyProductAttribute("LocalizationCheck")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LocalizationCheck")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

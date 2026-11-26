@@ -53,3 +53,11 @@ D:\TourismMvc\artifacts\booking-only\obj\Debug\net10.0\refint\BookingOnlyCheck.d
 D:\TourismMvc\artifacts\booking-only\obj\Debug\net10.0\BookingOnlyCheck.pdb
 D:\TourismMvc\artifacts\booking-only\obj\Debug\net10.0\BookingOnlyCheck.genruntimeconfig.cache
 D:\TourismMvc\artifacts\booking-only\obj\Debug\net10.0\ref\BookingOnlyCheck.dll
+D:\TourismMvc\artifacts\booking-only\test-build\edge-profile\component_crx_cache\metadata.json
+D:\TourismMvc\artifacts\booking-only\test-build\edge-profile\Default\arbitration_service_config.json
+D:\TourismMvc\artifacts\booking-only\test-build\edge-profile\Default\Blueprints\blueprint_presence_index.json
+D:\TourismMvc\artifacts\booking-only\test-build\edge-profile\Default\DualEngine\SiteList-Consumer.json
+D:\TourismMvc\artifacts\booking-only\test-build\edge-profile\Default\DualEngine\SiteList-Enterprise.json
+D:\TourismMvc\artifacts\booking-only\test-build\edge-profile\extensions_crx_cache\metadata.json
+D:\TourismMvc\artifacts\booking-only\test-build\fixture.json
+D:\TourismMvc\artifacts\booking-only\test-build\status-before-20261114134806.json

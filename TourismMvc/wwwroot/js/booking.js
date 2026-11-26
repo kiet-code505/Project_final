@@ -7,6 +7,7 @@
     const submit = document.getElementById('submit-booking');
     const canBook = !submit.disabled;
     const slots = Number(form.dataset.slots);
+    const taxRate = Number(form.dataset.taxRate);
     const departure = form.dataset.departureDate.split('-').map(Number);
     const counters = [...document.querySelectorAll('[data-counter]')];
     const money = value => new Intl.NumberFormat(window.UserI18n?.locale || 'en-GB').format(value) + ' ₫';
@@ -57,7 +58,10 @@
             document.querySelector(`[data-summary-price="${type}"]`).textContent = money(value * price);
         });
         document.getElementById('selected-seats').textContent = seats;
-        document.getElementById('booking-total').textContent = money(total);
+        const tax = Math.round(total * taxRate);
+        document.getElementById('booking-subtotal').textContent = money(total);
+        document.getElementById('booking-tax').textContent = money(tax);
+        document.getElementById('booking-total').textContent = money(total + tax);
     };
     const removeCard = card => {
         if (!card || card.dataset.passenger === 'ADULT' && count('ADULT') <= 1) return;

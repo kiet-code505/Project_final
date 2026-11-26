@@ -40,7 +40,10 @@ public class PublicTourDetailService(AppDbContext db) : IPublicTourDetailService
             .OrderByDescending(t => t.TourID).Take(3)
             .Select(t => new HomeTourCard
             {
-                TourId = t.TourID, Code = t.TourCode, Name = t.TourName, Duration = t.Duration,
+                TourId = t.TourID,
+                Code = t.TourCode,
+                Name = t.TourName,
+                Duration = t.Duration,
                 StartLocation = t.StartLocation == null ? "" : t.StartLocation.LocationName,
                 ImageUrl = t.Images.OrderByDescending(i => i.IsMainImage).ThenBy(i => i.SortOrder).Select(i => i.ImageURL).FirstOrDefault(),
                 Price = t.Departures.Where(d => d.Status == true && d.IsDeleted != true && d.AvailableSlots > 0 && d.DepartureDate >= today)
@@ -49,11 +52,15 @@ public class PublicTourDetailService(AppDbContext db) : IPublicTourDetailService
             }).ToListAsync();
         return new PublicTourDetailViewModel
         {
-            Tour = tour, Images = tour.Images.OrderByDescending(i => i.IsMainImage).ThenBy(i => i.SortOrder).ThenBy(i => i.ImageID)
+            Tour = tour,
+            Images = tour.Images.OrderByDescending(i => i.IsMainImage).ThenBy(i => i.SortOrder).ThenBy(i => i.ImageID)
                 .Select(i => i.ImageURL).Where(i => !string.IsNullOrWhiteSpace(i)).Distinct().ToList(),
-            Departures = departures, SelectedDepartureId = selected?.DepartureID,
+            Departures = departures,
+            SelectedDepartureId = selected?.DepartureID,
             InvalidDeparture = departureId.HasValue && selected == null,
-            HeaderPrice = headerPrice, DefaultPolicy = policy, RelatedTours = related
+            HeaderPrice = headerPrice,
+            DefaultPolicy = policy,
+            RelatedTours = related
         };
     }
 }

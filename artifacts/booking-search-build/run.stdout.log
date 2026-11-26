@@ -1,0 +1,136 @@
+Using launch settings from D:\TourismMvc\TourismMvc\Properties\launchSettings.json...
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5019
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\TourismMvc\TourismMvc
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (14ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM tours AS t
+      WHERE t.status AND (t.is_deleted <> TRUE OR t.is_deleted IS NULL)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (12ms) [Parameters=[@today='?' (DbType = DateTime), @p3='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t0.tourid AS "TourId", t0.tour_code AS "Code", t0.tour_name AS "Name", t0.duration AS "Duration", t0.transportation AS "Transportation", l.location_name AS "StartLocation", l0.location_name AS "EndLocation", (
+          SELECT t1.image_url
+          FROM tour_images AS t1
+          WHERE t0.tourid = t1.tour_id
+          ORDER BY t1.is_main_image DESC, t1.sort_order, t1.imageid
+          LIMIT 1) AS "ImageUrl", (
+          SELECT min(COALESCE(d.sale_price, d.original_price))
+          FROM tour_departures AS t2
+          INNER JOIN departure_pricing AS d ON t2.departureid = d.departure_id
+          WHERE t0.tourid = t2.tour_id AND t2.status AND (t2.is_deleted <> TRUE OR t2.is_deleted IS NULL) AND t2.departure_date >= @today AND t2.available_slots > 0 AND d.passenger_type = 'ADULT') AS "Price", (
+          SELECT t3.departure_date
+          FROM tour_departures AS t3
+          WHERE t0.tourid = t3.tour_id AND t3.status AND (t3.is_deleted <> TRUE OR t3.is_deleted IS NULL) AND t3.departure_date >= @today AND t3.available_slots > 0
+          ORDER BY t3.departure_date
+          LIMIT 1) AS "DepartureDate"
+      FROM (
+          SELECT t.tourid, t.duration, t.end_location_id, t.start_location_id, t.tour_code, t.tour_name, t.transportation
+          FROM tours AS t
+          WHERE t.status AND (t.is_deleted <> TRUE OR t.is_deleted IS NULL)
+          ORDER BY t.tourid DESC
+          LIMIT @p3 OFFSET @p
+      ) AS t0
+      INNER JOIN locations AS l ON t0.start_location_id = l.locationid
+      INNER JOIN locations AS l0 ON t0.end_location_id = l0.locationid
+      ORDER BY t0.tourid DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT l.locationid AS "Id", l.location_name AS "Name"
+      FROM locations AS l
+      WHERE l.status AND (l.is_deleted <> TRUE OR l.is_deleted IS NULL) AND EXISTS (
+          SELECT 1
+          FROM tours AS t
+          WHERE t.status AND (t.is_deleted <> TRUE OR t.is_deleted IS NULL) AND t.end_location_id = l.locationid)
+      ORDER BY l.location_name
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT l.locationid AS "Id", l.location_name AS "Name"
+      FROM locations AS l
+      WHERE l.status AND (l.is_deleted <> TRUE OR l.is_deleted IS NULL) AND EXISTS (
+          SELECT 1
+          FROM tours AS t
+          WHERE t.status AND (t.is_deleted <> TRUE OR t.is_deleted IS NULL) AND t.start_location_id = l.locationid)
+      ORDER BY l.location_name
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@code='?'], CommandType='Text', CommandTimeout='30']
+      SELECT t.tourid, t.attractions, t.created_at, t.created_by, t.duration, t.end_location_id, t.hotel, t.ideal_time, t.is_deleted, t.meals, t.start_location_id, t.status, t.suitable_customer, t.tour_code, t.tour_name, t.transportation, t.trip_transportation, t.updated_at, t.updated_by, l.locationid, l.airport_code, l.airport_name, l.created_at, l.created_by, l.description, l.image_url, l.is_deleted, l.location_code, l.location_name, l.region, l.slug, l.status, l.updated_at, l.updated_by, l0.locationid, l0.airport_code, l0.airport_name, l0.created_at, l0.created_by, l0.description, l0.image_url, l0.is_deleted, l0.location_code, l0.location_name, l0.region, l0.slug, l0.status, l0.updated_at, l0.updated_by
+      FROM tours AS t
+      INNER JOIN locations AS l ON t.start_location_id = l.locationid
+      INNER JOIN locations AS l0 ON t.end_location_id = l0.locationid
+      WHERE t.tour_code = @code AND t.status AND (t.is_deleted <> TRUE OR t.is_deleted IS NULL)
+      ORDER BY t.tourid, l.locationid, l0.locationid
+      LIMIT 2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@code='?'], CommandType='Text', CommandTimeout='30']
+      SELECT t0.imageid, t0.image_url, t0.is_main_image, t0.sort_order, t0.tour_id, s.tourid, s.locationid, s.locationid0
+      FROM (
+          SELECT t.tourid, l.locationid, l0.locationid AS locationid0
+          FROM tours AS t
+          INNER JOIN locations AS l ON t.start_location_id = l.locationid
+          INNER JOIN locations AS l0 ON t.end_location_id = l0.locationid
+          WHERE t.tour_code = @code AND t.status AND (t.is_deleted <> TRUE OR t.is_deleted IS NULL)
+          ORDER BY t.tourid, l.locationid, l0.locationid
+          LIMIT 1
+      ) AS s
+      INNER JOIN tour_images AS t0 ON s.tourid = t0.tour_id
+      ORDER BY s.tourid, s.locationid, s.locationid0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@code='?'], CommandType='Text', CommandTimeout='30']
+      SELECT i.dayid, i.accommodation, i.day_number, i.description, i.meals, i.title, i.tour_id, s0.tourid, s0.locationid, s0.locationid0
+      FROM (
+          SELECT t.tourid, l.locationid, l0.locationid AS locationid0
+          FROM tours AS t
+          INNER JOIN locations AS l ON t.start_location_id = l.locationid
+          INNER JOIN locations AS l0 ON t.end_location_id = l0.locationid
+          WHERE t.tour_code = @code AND t.status AND (t.is_deleted <> TRUE OR t.is_deleted IS NULL)
+          ORDER BY t.tourid, l.locationid, l0.locationid
+          LIMIT 1
+      ) AS s0
+      INNER JOIN itinerary_days AS i ON s0.tourid = i.tour_id
+      ORDER BY s0.tourid, s0.locationid, s0.locationid0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@tour_TourID='?' (DbType = Int32), @today='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT t.departureid, t.available_slots, t.created_at, t.created_by, t.departure_date, t.is_deleted, t.policy_template_id, t.status, t.tour_guide_info, t.tour_id, t.updated_at, t.updated_by, p.policy_templateid, b.contactid, p.regular_day_cancellation_rules, p.contact_id, p.created_at, p.created_by, p.is_deleted, p.template_name, p.tour_price_excludes, p.tour_price_includes, p.updated_at, p.updated_by, b.address, b.branch_name, b.created_at, b.created_by, b.email, b.is_deleted, b.phone, b.updated_at, b.updated_by
+      FROM tour_departures AS t
+      INNER JOIN policy_templates AS p ON t.policy_template_id = p.policy_templateid
+      LEFT JOIN branch_contacts AS b ON p.contact_id = b.contactid
+      WHERE t.tour_id = @tour_TourID AND t.status AND (t.is_deleted <> TRUE OR t.is_deleted IS NULL) AND t.departure_date >= @today
+      ORDER BY t.departure_date, t.departureid, p.policy_templateid, b.contactid
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@tour_TourID='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t.departureid, t.available_slots, t.created_at, t.created_by, t.departure_date, t.is_deleted, t.policy_template_id, t.status, t.tour_guide_info, t.tour_id, t.updated_at, t.updated_by, p.policy_templateid, p.regular_day_cancellation_rules, p.contact_id, p.created_at, p.created_by, p.is_deleted, p.template_name, p.tour_price_excludes, p.tour_price_includes, p.updated_at, p.updated_by, b.contactid, b.address, b.branch_name, b.created_at, b.created_by, b.email, b.is_deleted, b.phone, b.updated_at, b.updated_by
+      FROM tour_departures AS t
+      INNER JOIN policy_templates AS p ON t.policy_template_id = p.policy_templateid
+      LEFT JOIN branch_contacts AS b ON p.contact_id = b.contactid
+      WHERE t.tour_id = @tour_TourID AND t.status AND (t.is_deleted <> TRUE OR t.is_deleted IS NULL) AND (p.is_deleted <> TRUE OR p.is_deleted IS NULL)
+      ORDER BY t.departure_date DESC
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@today='?' (DbType = DateTime), @tour_TourID='?' (DbType = Int32), @tour_EndLocationId='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t0.tourid AS "TourId", t0.tour_code AS "Code", t0.tour_name AS "Name", t0.duration AS "Duration", l.location_name AS "StartLocation", (
+          SELECT t1.image_url
+          FROM tour_images AS t1
+          WHERE t0.tourid = t1.tour_id
+          ORDER BY t1.is_main_image DESC, t1.sort_order
+          LIMIT 1) AS "ImageUrl", (
+          SELECT min(COALESCE(d.sale_price, d.original_price))
+          FROM tour_departures AS t2
+          INNER JOIN departure_pricing AS d ON t2.departureid = d.departure_id
+          WHERE t0.tourid = t2.tour_id AND t2.status AND (t2.is_deleted <> TRUE OR t2.is_deleted IS NULL) AND t2.available_slots > 0 AND t2.departure_date >= @today AND d.passenger_type = 'ADULT') AS "Price"
+      FROM (
+          SELECT t.tourid, t.duration, t.start_location_id, t.tour_code, t.tour_name
+          FROM tours AS t
+          WHERE t.tourid <> @tour_TourID AND t.end_location_id = @tour_EndLocationId AND t.status AND (t.is_deleted <> TRUE OR t.is_deleted IS NULL)
+          ORDER BY t.tourid DESC
+          LIMIT @p
+      ) AS t0
+      INNER JOIN locations AS l ON t0.start_location_id = l.locationid
+      ORDER BY t0.tourid DESC

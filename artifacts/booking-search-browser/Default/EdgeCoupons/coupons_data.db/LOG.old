@@ -1,0 +1,6 @@
+2026/11/26-10:11:12.143 a638 Reusing MANIFEST D:\TourismMvc\artifacts\booking-search-browser\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2026/11/26-10:11:12.144 a638 Recovering log #10
+2026/11/26-10:11:12.145 a638 Reusing old log D:\TourismMvc\artifacts\booking-search-browser\Default\EdgeCoupons/coupons_data.db/000010.log 
+2026/11/26-10:11:47.864 115c Level-0 table #14: started
+2026/11/26-10:11:47.867 115c Level-0 table #14: 683376 bytes OK
+2026/11/26-10:11:47.868 115c Delete type=0 #10

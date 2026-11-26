@@ -47,7 +47,7 @@
 </div>
 
 @* ── STAT CARDS ── *@
-<section class="stats-grid">
+<section data-search-summary class="stats-grid">
     <div class="stat-card">
         <div class="stat-icon stat-blue"><i data-lucide="file-text"></i></div>
         <div>
@@ -83,7 +83,7 @@
 </section>
 
 @* ── TOOLBAR ── *@
-<form class="toolbar" method="get" action="/admin/policies" id="filterForm">
+<form data-auto-search class="toolbar" method="get" action="/admin/policies" id="filterForm">
     <label class="search-box">
         <i data-lucide="search"></i>
         <input type="search" name="search" id="searchInput" value="@Model.Search"
@@ -95,7 +95,7 @@
     </label>
 
     <div class="filter-group">
-        <select name="contactId" class="select" onchange="this.form.submit()">
+        <select name="contactId" class="select">
             <option value="">@L["-- Tất cả chi nhánh --"]</option>
             @foreach (var b in Model.Branches)
             {
@@ -103,7 +103,7 @@
             }
         </select>
 
-        <select name="pageSize" class="select" onchange="this.form.submit()">
+        <select name="pageSize" class="select">
             @foreach (var s in new[] { 5, 10, 20 })
             {
                 <option value="@s" selected="@(Model.PageSize == s)">@s @L["/ trang"]</option>
@@ -112,6 +112,8 @@
     </div>
 </form>
 
+<partial name="_AutoSearchStatus" />
+<div data-search-results>
 @if (Model.Items.Count == 0)
 {
     <div class="empty">
@@ -216,6 +218,7 @@ else
 }
 
 @* ── CONFIRM DELETE MODAL ── *@
+</div>
 <div class="modal-backdrop" id="confirmModal" hidden>
     <form class="confirm-modal" method="post" action="/admin/policies/0/delete" id="deleteForm">
         @Html.AntiForgeryToken()
@@ -238,8 +241,9 @@ else
             const title = document.getElementById('confirmTitle');
             const msg = document.getElementById('confirmMessage');
 
-            document.querySelectorAll('.js-delete-policy').forEach(btn => {
-                btn.addEventListener('click', () => {
+            document.addEventListener('click', event => {
+                const btn = event.target.closest('.js-delete-policy');
+                if (!btn) return;
                     const id = btn.dataset.id;
                     const name = btn.dataset.name;
                     const usage = +btn.dataset.usage;
@@ -252,7 +256,6 @@ else
                         msg.textContent = UserI18n.t("Hành động này không thể hoàn tác.");
                     }
                     modal.removeAttribute('hidden');
-                });
             });
 
             const closeModal = () => modal.setAttribute('hidden', '');

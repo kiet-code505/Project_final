@@ -26,7 +26,7 @@
         <div class="heroContent">
             <h1 class="heroTitle">@L["Tìm Chuyến Đi Hoàn Hảo"]</h1>
             <p class="heroSub">@L["Hơn 1000+ chuyến đi chờ bạn khám phá"]</p>
-            <form class="searchBar" action="/tours#results" method="get" role="search">
+            <form data-auto-search class="searchBar" action="/tours#results" method="get" role="search">
                 <input type="hidden" name="budget" value="@f.Budget" />
                 <input type="hidden" name="transportation" value="@f.Transportation" />
                 <input type="hidden" name="startLocationID" value="@f.StartLocationID" />
@@ -36,11 +36,11 @@
                     <input class="searchInput" type="search" id="tour-search-input" name="searchNameTour" value="@f.SearchNameTour" placeholder="@L["Bạn muốn đi đâu?"]" list="tour-destinations" aria-label="@L["Tìm theo tên tour, mã tour hoặc điểm đến"]" autocomplete="off" />
                     <datalist id="tour-destinations">@foreach (var location in Model.Destinations) { <option value="@location.Name"></option> }</datalist>
                 </div>
-                <button class="searchBtn" type="submit"><i data-lucide="search"></i> @L["Tìm kiếm"]</button>
             </form>
         </div>
     </section>
-    <div class="mainContent" id="results"><div class="container">
+    <partial name="_AutoSearchStatus" />
+    <div class="mainContent" id="results" data-search-results><div class="container">
         <div asp-validation-summary="All" class="search-validation" role="alert"></div>
         <div class="filterBar">
             <div class="filterLeft">
@@ -56,14 +56,13 @@
             </div>
             <div class="search-result-tools">
                 <span class="resultCount"><strong>@Model.TotalItems</strong> @L["chuyến đi"]</span>
-                <form method="get" action="/tours#results">
+                <form data-auto-search method="get" action="/tours#results">
                     <input type="hidden" name="searchNameTour" value="@f.SearchNameTour" /><input type="hidden" name="endLocationID" value="@f.EndLocationID" /><input type="hidden" name="startLocationID" value="@f.StartLocationID" /><input type="hidden" name="budget" value="@f.Budget" /><input type="hidden" name="transportation" value="@f.Transportation" />
                     <select name="sort" class="sort-select" aria-label="@L["Sắp xếp chuyến đi"]"><option value="newest" selected="@(f.Sort == "newest")">@L["Mới nhất"]</option><option value="price-asc" selected="@(f.Sort == "price-asc")">@L["Giá tăng dần"]</option><option value="price-desc" selected="@(f.Sort == "price-desc")">@L["Giá giảm dần"]</option><option value="name" selected="@(f.Sort == "name")">@L["Tên A–Z"]</option></select>
-                    <button type="submit" class="sort-submit">@L["Sắp xếp"]</button>
                 </form>
             </div>
         </div>
-        <form class="filterPanel" id="tour-filter-panel" method="get" action="/tours#results" hidden="@(Model.ActiveFilterCount == 0)">
+        <form data-auto-search class="filterPanel" id="tour-filter-panel" method="get" action="/tours#results" hidden="@(Model.ActiveFilterCount == 0)">
             <input type="hidden" name="searchNameTour" value="@f.SearchNameTour" /><input type="hidden" name="sort" value="@f.Sort" />
             <div class="filterGroup">
                 <label class="filterGroupLabel" for="tour-end-location"><i data-lucide="map-pin"></i> @L["Điểm đến"]</label>
@@ -79,7 +78,7 @@
                 <label class="filterOption"><input type="radio" name="transportation" value="" checked="@(string.IsNullOrEmpty(f.Transportation))" />@L["Tất cả"]</label>
                 @foreach (var transport in PublicTourSearchViewModel.Transports) { <label class="filterOption"><input type="radio" name="transportation" value="@transport" checked="@(f.Transportation == transport)" />@L[transport]</label> }
             </div></fieldset>
-            <div class="filter-actions"><button class="applyFilter" type="submit">@L["Áp dụng bộ lọc"]</button><a href="/tours#results" class="clear-filters">@L["Xoá tất cả"]</a></div>
+            <div class="filter-actions"><a href="/tours#results" class="clear-filters">@L["Xoá tất cả"]</a></div>
         </form>
         @if (Model.Items.Count == 0)
         {

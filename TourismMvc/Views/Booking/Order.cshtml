@@ -18,7 +18,7 @@
     @if (!info.CanBook) { <div class="booking-alert" role="status">@L["Lịch này đã hết chỗ, ngừng nhận đặt hoặc chưa có bảng giá."] <a href="@detailUrl">@L["Chọn lịch khởi hành khác"]</a>.</div> }
     @if (!ViewData.ModelState.IsValid) { <div class="booking-alert" role="alert" tabindex="-1" id="booking-errors"><h2>@L["Vui lòng kiểm tra lại thông tin"]</h2><div asp-validation-summary="All"></div></div> }
     <p class="booking-client-error" id="booking-client-error" role="status" hidden></p>
-    <form id="booking-order-form" method="post" action="/order-booking" data-slots="@departure.AvailableSlots" data-departure-date="@departure.DepartureDate.ToString("yyyy-MM-dd")">
+    <form id="booking-order-form" method="post" action="/order-booking" data-tax-rate="@info.TaxRate.ToString(System.Globalization.CultureInfo.InvariantCulture)" data-slots="@departure.AvailableSlots" data-departure-date="@departure.DepartureDate.ToString("yyyy-MM-dd")">
         @Html.AntiForgeryToken()
         <input type="hidden" name="Input.TourCode" value="@Model.Input.TourCode" /><input type="hidden" name="Input.DepartureId" value="@Model.Input.DepartureId" /><input type="hidden" name="Input.SubmissionToken" value="@Model.Input.SubmissionToken" />
         <div class="bookingLayout"><div class="leftColumn">
@@ -57,6 +57,9 @@
             </section>
             <section class="summaryCard"><h2 class="summaryTitle">@L["TÓM TẮT CHI PHÍ"]</h2><div class="pricingSummary">
                 @foreach (var (type, label, age) in types) { <div class="priceRow" data-summary-type="@type"><span>@label <small>@L["×"] <span data-summary-count="@type">@Model.Input.Passengers.Count(p => p.PassengerType == type)</span></small></span><strong data-summary-price="@type">@Money(Model.Input.Passengers.Count(p => p.PassengerType == type) * (info.Prices.FirstOrDefault(p => p.PassengerType.ToString() == type)?.EffectivePrice ?? 0))</strong></div> }
+                <div class="divider"></div>
+                <div class="priceRow"><span>@L["Tiền trước thuế"]</span><strong id="booking-subtotal">@Money(Model.EstimatedSubtotal)</strong></div>
+                <div class="priceRow"><span>@L["Thuế ({0}%)", (info.TaxRate * 100).ToString("0.##", vi)]</span><strong id="booking-tax">@Money(Model.EstimatedTax)</strong></div>
                 <div class="divider"></div><div class="finalTotal"><span>@L["Tổng tiền"]</span><strong id="booking-total">@Money(Model.EstimatedTotal)</strong></div>
             </div><p class="booking-hint">@L["Giá được tính theo lịch khởi hành và loại hành khách. Booking được xác nhận ngay sau khi đặt thành công."]</p><label class="booking-agreement"><input type="checkbox" name="Input.AgreeToPolicy" value="true" checked="@Model.Input.AgreeToPolicy" required /><span>@L["Tôi đã đọc và đồng ý với"] <a href="@(detailUrl + "#tour-policies")" target="_blank" rel="noopener">@L["chính sách của chuyến đi"]</a>.</span></label><button class="btnSubmit" type="submit" id="submit-booking" disabled="@(!info.CanBook)">@L["Hoàn tất đặt tour"] <i data-lucide="arrow-right"></i></button><a class="booking-back-link" href="@detailUrl">@L["← Quay lại chi tiết tour"]</a></section>
         </aside></div>

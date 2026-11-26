@@ -11,10 +11,10 @@
     <div class="bgClip"><div class="bgLayer"></div></div><div class="overlay"></div>
     <div class="content">
         <div class="heroCopy"><h1 class="headline">@L["Hơn 1000+ Chuyến Đi, Khám Phá Ngay"]</h1><p class="subHeadline">@L["Giá tốt - hỗ trợ 24/7 - khắp nơi"]</p></div>
-        <form class="searchBox" action="/tours#results" method="get">
-            <div class="inputGroup"><i data-lucide="map-pin" class="icon"></i><div class="inputLabels"><label for="destination">@L["Bạn muốn đi đâu?"]</label><input class="inputField" id="destination" name="searchNameTour" value="@Model.Search" list="destination-options" placeholder="@L["Ví dụ: Đà Nẵng, Phú Quốc,..."]" autocomplete="off" /><datalist id="destination-options">@foreach (var location in Model.Destinations) { <option value="@location.Name"></option> }</datalist></div></div>
+        <form data-auto-search class="searchBox" action="/" method="get">
+            <input type="hidden" name="destinationId" value="@Model.DestinationId" />
+            <div class="inputGroup"><i data-lucide="map-pin" class="icon"></i><div class="inputLabels"><label for="destination">@L["Bạn muốn đi đâu?"]</label><input class="inputField" id="destination" name="search" value="@Model.Search" list="destination-options" placeholder="@L["Ví dụ: Đà Nẵng, Phú Quốc,..."]" autocomplete="off" /><datalist id="destination-options">@foreach (var location in Model.Destinations) { <option value="@location.Name"></option> }</datalist></div></div>
             <div class="inputGroup"><i data-lucide="banknote" class="icon"></i><div class="inputLabels"><label for="budget">@L["Ngân sách"]</label><select id="budget" name="budget" class="home-budget"><option value="">@L["Chọn mức giá"]</option><option value="under5" selected="@(Model.Budget == "under5")">@L["Dưới 5 triệu"]</option><option value="5to10" selected="@(Model.Budget == "5to10")">@L["Từ 5 - 10 triệu"]</option><option value="10to20" selected="@(Model.Budget == "10to20")">@L["Từ 10 - 20 triệu"]</option><option value="over20" selected="@(Model.Budget == "over20")">@L["Trên 20 triệu"]</option></select></div></div>
-            <button class="searchButton" type="submit" aria-label="@L["Tìm chuyến đi"]"><i data-lucide="search" class="searchIcon"></i></button>
         </form>
         <aside class="galleryBox" aria-label="@L["Cảnh đẹp Việt Nam"]"><div class="coverflow" id="travel-gallery">
             @foreach (var photo in new[] { "photo-1710141968143-7ea1f6d89025", "photo-1583417319070-4a69db38a482", "photo-1570366583862-f91883984fde" }) { <button class="coverCard" type="button" aria-label="@L["Xem ảnh Việt Nam"]"><img src="https://images.unsplash.com/@photo?w=800&amp;auto=format&amp;fit=crop&amp;q=85" alt="@L["Cảnh đẹp Việt Nam"]" /></button> }
@@ -25,12 +25,15 @@
     </div>
 </div></section>
 <div class="home-main">
+<partial name="_AutoSearchStatus" />
+<div data-search-results>
 @if (Model.HasSearch)
 {
     <section class="home-special home-results" id="search-results"><div class="header"><h2 class="title">@L["KẾT QUẢ TÌM CHUYẾN ĐI"]</h2><p class="description">@L["Tìm thấy {0} chuyến đi.", Model.ResultCount] @if (Model.ResultCount > Model.SearchResults.Count) { <span>@L["Hiển thị {0} chuyến đi mới nhất.", Model.SearchResults.Count]</span> } <a href="/">@L["Xoá bộ lọc"]</a></p></div>
     @if (Model.SearchResults.Count == 0) { <p class="home-empty">@L["Chưa có chuyến đi phù hợp. Bạn thử đổi điểm đến hoặc ngân sách nhé."]</p> }
     <div class="home-results-grid">@foreach (var tour in Model.SearchResults) { <partial name="_HomeTourCard" model="tour" /> }</div></section>
 }
+</div>
 <section class="home-explore" id="products"><div class="exploreProductsContainer">
     <div class="header"><h2 class="title">@L["KHÁM PHÁ SẢN PHẨM FUTURE TRAVEL"]</h2><p class="description">@description</p><div class="navigation"><button class="home-arrow" data-carousel="featured-tours" data-direction="-1" aria-label="@L["Tour trước"]">←</button><button class="home-arrow" data-carousel="featured-tours" data-direction="1" aria-label="@L["Tour tiếp theo"]">→</button></div></div>
     @if (Model.FeaturedTours.Count == 0) { <p class="home-empty">@L["Chưa có chuyến đi nổi bật."]</p> }

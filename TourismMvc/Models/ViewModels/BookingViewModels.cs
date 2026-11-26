@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using TourismMvc.Models.Entities;
+using TourismMvc.Helpers;
 
 namespace TourismMvc.Models.ViewModels;
 
@@ -37,6 +38,7 @@ public class BookingTourInfo
     public string? ImageUrl { get; init; }
     public required TourDeparture Departure { get; init; }
     public List<DeparturePricing> Prices { get; init; } = [];
+    public decimal TaxRate => BookingTax.Rate;
     public string QuoteStamp { get; init; } = "";
     public bool CanBook { get; init; }
 }
@@ -46,7 +48,9 @@ public class BookingOrderViewModel
     public required BookingTourInfo Info { get; init; }
     public BookingInputModel Input { get; set; } = new();
     public bool ContactPrefilled { get; set; }
-    public decimal EstimatedTotal => Input.Passengers.Sum(p => Info.Prices.FirstOrDefault(price => price.PassengerType.ToString() == p.PassengerType)?.EffectivePrice ?? 0);
+    public decimal EstimatedSubtotal => Input.Passengers.Sum(p => Info.Prices.FirstOrDefault(price => price.PassengerType.ToString() == p.PassengerType)?.EffectivePrice ?? 0);
+    public decimal EstimatedTax => BookingTax.Calculate(EstimatedSubtotal);
+    public decimal EstimatedTotal => EstimatedSubtotal + EstimatedTax;
 }
 
 public class BookingConfirmationViewModel

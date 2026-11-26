@@ -16,3 +16,5 @@ Checks use the configured PostgreSQL connection but create a uniquely named, iso
 To apply the upgrade to the configured application database, use `--upgrade`. This saves a snapshot of booking IDs, statuses and seat reservation flags in this directory before executing the SQL transaction.
 
 `--serve` runs the isolated preview on port 5056. POST `/__fixture/stop` shuts it down and removes the isolated schema. This endpoint exists only in the test host. Previous gateway fixtures under `artifacts/` document the retired feature; use this test suite for the current booking flow.
+
+Tax upgrade: stop the app, then run the test executable with --upgrade-tax to apply TourismMvc/Data/booking_tax.sql. Historical amounts stay unchanged. New bookings store 5% tax, rounded once to whole dong. Tests cover stored tax, tampered client amounts, receipts, initial totals, rounding and repeatable legacy schema upgrades.

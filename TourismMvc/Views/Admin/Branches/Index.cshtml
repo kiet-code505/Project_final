@@ -46,7 +46,7 @@
 </div>
 
 @* ── STAT CARDS ── *@
-<section class="stats-grid">
+<section data-search-summary class="stats-grid">
     <div class="stat-card">
         <div class="stat-icon stat-blue"><i data-lucide="building-2"></i></div>
         <div>
@@ -66,7 +66,7 @@
 </section>
 
 @* ── TOOLBAR ── *@
-<form class="toolbar" method="get" action="/admin/branches" id="filterForm">
+<form data-auto-search class="toolbar" method="get" action="/admin/branches" id="filterForm">
     <label class="search-box">
         <i data-lucide="search"></i>
         <input type="search" name="search" id="searchInput" value="@Model.Search"
@@ -78,7 +78,7 @@
     </label>
 
     <div class="filter-group">
-        <select name="pageSize" class="select" id="pageSizeSelect" onchange="this.form.submit()">
+        <select name="pageSize" class="select" id="pageSizeSelect">
             @foreach (var s in new[] { 6, 12, 24 })
             {
                 <option value="@s" selected="@(Model.PageSize == s)">@s @L["/ trang"]</option>
@@ -87,6 +87,8 @@
     </div>
 </form>
 
+<partial name="_AutoSearchStatus" />
+<div data-search-results>
 @if (Model.Items.Count == 0)
 {
     <div class="empty">
@@ -177,6 +179,7 @@ else
 }
 
 @* ── CONFIRM DELETE MODAL ── *@
+</div>
 <div class="modal-backdrop" id="confirmModal" hidden>
     <form class="confirm-modal" method="post" action="/admin/branches/0/delete" id="deleteForm">
         @Html.AntiForgeryToken()
@@ -199,8 +202,9 @@ else
             const title = document.getElementById('confirmTitle');
             const msg = document.getElementById('confirmMessage');
 
-            document.querySelectorAll('.js-delete-branch').forEach(btn => {
-                btn.addEventListener('click', () => {
+            document.addEventListener('click', event => {
+                const btn = event.target.closest('.js-delete-branch');
+                if (!btn) return;
                     const id = btn.dataset.id;
                     const name = btn.dataset.name;
                     const policies = +btn.dataset.policies;
@@ -213,7 +217,6 @@ else
                         msg.textContent = UserI18n.t("Hành động này không thể hoàn tác.");
                     }
                     modal.removeAttribute('hidden');
-                });
             });
 
             const closeModal = () => modal.setAttribute('hidden', '');

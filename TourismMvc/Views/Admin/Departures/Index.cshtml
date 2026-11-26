@@ -20,19 +20,19 @@
         <div><h1>@L["Quản lý lịch khởi hành"]</h1><p>@L["Lịch theo tour, tình trạng chỗ, giá và vận chuyển"]</p></div>
     </div>
 </header>
-<div class="departure-tools">
+<div data-search-summary class="departure-tools">
     <a class="btn btn-primary" href="@Url.Action("Create", "Departures", new { tourId = Model.TourId, returnUrl = currentUrl })"><i data-lucide="plus"></i> @L["Thêm lịch khởi hành"]</a>
     <a class="btn btn-ghost" href="@("/admin/departures/export" + Link(Model.Page).Substring("/admin/departures".Length))"><i data-lucide="download"></i> @L["Xuất CSV trang này"]</a>
     <button class="btn btn-ghost" type="button" data-expand-departures="true">@L["Mở rộng tất cả"]</button>
     <button class="btn btn-ghost" type="button" data-expand-departures="false">@L["Thu gọn tất cả"]</button>
 </div>
-<section class="stats-grid">
+<section data-search-summary class="stats-grid">
     <div class="stat-card"><div class="stat-icon stat-blue"><i data-lucide="calendar-days"></i></div><div><div class="stat-label">@L["Tổng lịch theo bộ lọc"]</div><div class="stat-value">@Model.TotalItems</div></div></div>
     <div class="stat-card"><div class="stat-icon stat-green"><i data-lucide="check-circle-2"></i></div><div><div class="stat-label">@L["Đang hoạt động"]</div><div class="stat-value">@Model.ActiveCount</div></div></div>
     <div class="stat-card"><div class="stat-icon stat-amber"><i data-lucide="armchair"></i></div><div><div class="stat-label">@L["Chỗ còn trống"]</div><div class="stat-value">@Model.AvailableSlots</div></div></div>
     <div class="stat-card"><div class="stat-icon stat-rose"><i data-lucide="users"></i></div><div><div class="stat-label">@L["Hành khách đã đặt"]</div><div class="stat-value">@Model.BookedSlots</div></div></div>
 </section>
-<form class="toolbar departure-filters" method="get" action="/admin/departures">
+<form data-auto-search class="toolbar departure-filters" method="get" action="/admin/departures">
     @if (Model.TourId.HasValue) { <input type="hidden" name="tourId" value="@Model.TourId" /> }
     <label class="search-box"><i data-lucide="search"></i><input type="search" name="search" value="@Model.Search" placeholder="@L["Tìm mã tour hoặc tên tour…"]" aria-label="@L["Tìm tour"]" /></label>
     <label>@L["Từ ngày"]<input class="select" type="date" name="startDate" value="@Model.StartDate?.ToString("yyyy-MM-dd")" /></label>
@@ -50,9 +50,11 @@
     <select class="select" name="pageSize" aria-label="@L["Số lịch mỗi trang"]">
         @foreach (var size in new[] { 10, 20, 50 }) { <option value="@size" selected="@(Model.PageSize == size)">@size @L["/ trang"]</option> }
     </select>
-    <button class="btn btn-primary" type="submit"><i data-lucide="filter"></i> @L["Lọc"]</button>
+
     <a class="btn btn-ghost" href="/admin/departures">@L["Xoá bộ lọc"]</a>
 </form>
+<partial name="_AutoSearchStatus" />
+<div data-search-results>
 <div asp-validation-summary="All" class="departure-validation"></div>
 @if (Model.Items.Count == 0)
 {
@@ -120,5 +122,6 @@ else
         }
     </footer>
 }
+</div>
 <partial name="~/Views/Admin/Departures/_DeleteConfirmation.cshtml" />
 @section Scripts { <script src="~/js/admin-departures.js" asp-append-version="true"></script> }

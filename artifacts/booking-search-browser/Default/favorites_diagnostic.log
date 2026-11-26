@@ -1,0 +1,59 @@
+2026-11-26 02:47:11.065: [INFO] CurrentProfilePath: D:\TourismMvc\artifacts\booking-search-browser\Default
+2026-11-26 02:47:11.065: [INFO] Profiles total count: 1
+2026-11-26 02:47:11.065: [INFO] Profile: name=Profile 1 path=D:\TourismMvc\artifacts\booking-search-browser\Default lastActive=null
+2026-11-26 02:47:11.065: [INFO] LastUsedProfileDir: D:\TourismMvc\artifacts\booking-search-browser\Default
+2026-11-26 02:47:11.065: [INFO] VisibilityChanged: 0
+2026-11-26 02:47:11.110: [INFO] OnDoneLoading sync enabled: 0
+2026-11-26 02:47:11.110: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-26 02:47:11.110: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-26 02:47:11.110: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-26 02:47:11.117: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-11-26 02:49:01.065: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-26 02:49:32.420: [INFO] CurrentProfilePath: D:\TourismMvc\artifacts\booking-search-browser\Default
+2026-11-26 02:49:32.421: [INFO] Profiles total count: 1
+2026-11-26 02:49:32.421: [INFO] Profile: name=Profile 1 path=D:\TourismMvc\artifacts\booking-search-browser\Default lastActive=2026-11-26T02:47:11.085Z
+2026-11-26 02:49:32.421: [INFO] LastUsedProfileDir: D:\TourismMvc\artifacts\booking-search-browser\Default
+2026-11-26 02:49:32.421: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=D:\TourismMvc\artifacts\booking-search-browser\Default lastActive=2026-11-26T02:47:11.085Z
+2026-11-26 02:49:32.421: [INFO] VisibilityChanged: 0
+2026-11-26 02:49:32.484: [INFO] OnDoneLoading sync enabled: 0
+2026-11-26 02:49:32.484: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-26 02:49:32.484: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-26 02:49:32.484: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-26 02:49:32.490: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-11-26 02:49:40.181: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-26 03:08:01.123: [INFO] CurrentProfilePath: D:\TourismMvc\artifacts\booking-search-browser\Default
+2026-11-26 03:08:01.123: [INFO] Profiles total count: 1
+2026-11-26 03:08:01.123: [INFO] Profile: name=Profile 1 path=D:\TourismMvc\artifacts\booking-search-browser\Default lastActive=2026-11-26T02:49:32.446Z
+2026-11-26 03:08:01.123: [INFO] LastUsedProfileDir: D:\TourismMvc\artifacts\booking-search-browser\Default
+2026-11-26 03:08:01.123: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=D:\TourismMvc\artifacts\booking-search-browser\Default lastActive=2026-11-26T02:49:32.446Z
+2026-11-26 03:08:01.123: [INFO] VisibilityChanged: 0
+2026-11-26 03:08:01.170: [INFO] OnDoneLoading sync enabled: 0
+2026-11-26 03:08:01.170: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-26 03:08:01.170: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-26 03:08:01.170: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-26 03:08:01.173: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-11-26 03:10:30.112: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-26 03:11:07.931: [INFO] CurrentProfilePath: D:\TourismMvc\artifacts\booking-search-browser\Default
+2026-11-26 03:11:07.931: [INFO] Profiles total count: 1
+2026-11-26 03:11:07.931: [INFO] Profile: name=Profile 1 path=D:\TourismMvc\artifacts\booking-search-browser\Default lastActive=2026-11-26T03:08:01.141Z
+2026-11-26 03:11:07.931: [INFO] LastUsedProfileDir: D:\TourismMvc\artifacts\booking-search-browser\Default
+2026-11-26 03:11:07.931: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=D:\TourismMvc\artifacts\booking-search-browser\Default lastActive=2026-11-26T03:08:01.141Z
+2026-11-26 03:11:07.931: [INFO] VisibilityChanged: 0
+2026-11-26 03:11:07.976: [INFO] OnDoneLoading sync enabled: 0
+2026-11-26 03:11:07.976: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-26 03:11:07.976: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-26 03:11:07.976: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-26 03:11:07.979: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-11-26 03:11:51.407: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-26 04:45:37.550: [INFO] CurrentProfilePath: D:\TourismMvc\artifacts\booking-search-browser\Default
+2026-11-26 04:45:37.550: [INFO] Profiles total count: 1
+2026-11-26 04:45:37.550: [INFO] Profile: name=Profile 1 path=D:\TourismMvc\artifacts\booking-search-browser\Default lastActive=2026-11-26T03:11:07.950Z
+2026-11-26 04:45:37.550: [INFO] LastUsedProfileDir: D:\TourismMvc\artifacts\booking-search-browser\Default
+2026-11-26 04:45:37.550: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=D:\TourismMvc\artifacts\booking-search-browser\Default lastActive=2026-11-26T03:11:07.950Z
+2026-11-26 04:45:37.550: [INFO] VisibilityChanged: 0
+2026-11-26 04:45:37.583: [INFO] OnDoneLoading sync enabled: 0
+2026-11-26 04:45:37.584: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-26 04:45:37.584: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-26 04:45:37.584: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-26 04:45:37.585: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-11-26 04:46:28.453: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1

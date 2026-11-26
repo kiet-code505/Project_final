@@ -14,7 +14,7 @@ public class BookingOrderService(AppDbContext db, TimeProvider clock) : IBooking
 {
     private DateTime Today => BookingTime.Now(clock).Date;
     private static string Quote(TourDeparture departure, IEnumerable<DeparturePricing> prices) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(
-        departure.DepartureDate.ToString("O") + "|" + string.Join("|", prices.OrderBy(p => p.PassengerType).ThenBy(p => p.PricingID)
+        BookingTax.Rate.ToString(CultureInfo.InvariantCulture) + "|tax-round-vnd-away-from-zero|" + departure.DepartureDate.ToString("O") + "|" + string.Join("|", prices.OrderBy(p => p.PassengerType).ThenBy(p => p.PricingID)
             .Select(p => $"{p.PassengerType}:{p.OriginalPrice.ToString(CultureInfo.InvariantCulture)}:{p.SalePrice?.ToString(CultureInfo.InvariantCulture)}")))));
 
     public async Task<BookingTourInfo?> GetInfoAsync(string tourCode, int departureId)
@@ -30,10 +30,16 @@ public class BookingOrderService(AppDbContext db, TimeProvider clock) : IBooking
         var prices = departure.Pricings.Where(p => p.PassengerType is PassengerType.ADULT or PassengerType.CHILD or PassengerType.INFANT).ToList();
         return new BookingTourInfo
         {
-            TourId = departure.TourId, TourCode = departure.Tour.TourCode, TourName = departure.Tour.TourName, Duration = departure.Tour.Duration,
-            StartLocation = departure.Tour.StartLocation?.LocationName ?? "", EndLocation = departure.Tour.EndLocation?.LocationName ?? "",
+            TourId = departure.TourId,
+            TourCode = departure.Tour.TourCode,
+            TourName = departure.Tour.TourName,
+            Duration = departure.Tour.Duration,
+            StartLocation = departure.Tour.StartLocation?.LocationName ?? "",
+            EndLocation = departure.Tour.EndLocation?.LocationName ?? "",
             ImageUrl = departure.Tour.Images.OrderByDescending(i => i.IsMainImage).ThenBy(i => i.SortOrder).Select(i => i.ImageURL).FirstOrDefault(),
-            Departure = departure, Prices = prices, QuoteStamp = Quote(departure, prices),
+            Departure = departure,
+            Prices = prices,
+            QuoteStamp = Quote(departure, prices),
             CanBook = departure.Status == true && departure.DepartureDate >= Today && departure.AvailableSlots > 0
                 && prices.Any(p => p.PassengerType == PassengerType.ADULT && p.EffectivePrice >= 0)
         };
@@ -68,7 +74,7 @@ public class BookingOrderService(AppDbContext db, TimeProvider clock) : IBooking
         { modelState.AddModelError("", "Lịch khởi hành không còn nhận đặt chỗ. Vui lòng chọn lịch khác."); return null; }
         var prices = await db.Pricings.AsNoTracking().Where(p => p.DepartureId == departure.DepartureID && (p.PassengerType == PassengerType.ADULT || p.PassengerType == PassengerType.CHILD || p.PassengerType == PassengerType.INFANT)).ToListAsync();
         if (Quote(departure, prices) != submission.QuoteStamp)
-        { modelState.AddModelError("", "Giá hoặc lịch khởi hành vừa thay đổi. Vui lòng kiểm tra lại thông tin và tổng tiền trước khi gửi lại."); return null; }
+        { modelState.AddModelError("", "Giá, thuế hoặc lịch khởi hành vừa thay đổi. Vui lòng kiểm tra lại thông tin và tổng tiền trước khi gửi lại."); return null; }
         if (input.Passengers.Count is < 1 or > 50)
         { modelState.AddModelError("", "Mỗi yêu cầu đặt tour cần từ 1 đến 50 hành khách."); return null; }
         var adults = input.Passengers.Count(p => p.PassengerType == "ADULT");
@@ -90,18 +96,35 @@ public class BookingOrderService(AppDbContext db, TimeProvider clock) : IBooking
                 modelState.AddModelError($"Input.Passengers[{i}].DateOfBirth", $"Độ tuổi hành khách {i + 1} chưa phù hợp với loại vé, tính theo ngày khởi hành.");
             var price = prices.FirstOrDefault(p => p.PassengerType.ToString() == person.PassengerType);
             if (price == null || price.EffectivePrice < 0) { modelState.AddModelError("", $"Chưa có giá hợp lệ cho loại hành khách {person.PassengerType}."); continue; }
-            passengers.Add(new BookingPassenger { FullName = person.FullName.Trim(), Gender = person.Gender, DateOfBirth = birth ?? default,
-                PassengerType = person.PassengerType, BasePrice = price.EffectivePrice });
+            passengers.Add(new BookingPassenger
+            {
+                FullName = person.FullName.Trim(),
+                Gender = person.Gender,
+                DateOfBirth = birth ?? default,
+                PassengerType = person.PassengerType,
+                BasePrice = price.EffectivePrice
+            });
         }
         if (!modelState.IsValid) return null;
-        var total = passengers.Sum(p => p.BasePrice);
+        var subtotal = passengers.Sum(p => p.BasePrice);
+        var tax = BookingTax.Calculate(subtotal);
         var booking = new Booking
         {
-            BookingCode = submission.Code, BookingDate = BookingTime.Now(clock),
-            ContactFullName = input.ContactFullName.Trim(), ContactEmail = input.ContactEmail.Trim(), ContactPhone = input.ContactPhone.Trim(),
-            ContactAddress = input.ContactAddress.Trim(), CustomerNote = input.CustomerNote?.Trim(),
-            DepartureId = departure.DepartureID, UserId = submission.UserId, Passengers = passengers, TotalPassengers = passengers.Count,
-            SubtotalPrice = total, TotalPrice = total,
+            BookingCode = submission.Code,
+            BookingDate = BookingTime.Now(clock),
+            ContactFullName = input.ContactFullName.Trim(),
+            ContactEmail = input.ContactEmail.Trim(),
+            ContactPhone = input.ContactPhone.Trim(),
+            ContactAddress = input.ContactAddress.Trim(),
+            CustomerNote = input.CustomerNote?.Trim(),
+            DepartureId = departure.DepartureID,
+            UserId = submission.UserId,
+            Passengers = passengers,
+            TotalPassengers = passengers.Count,
+            SubtotalPrice = subtotal,
+            TaxRate = BookingTax.Rate,
+            TaxAmount = tax,
+            TotalPrice = subtotal + tax,
             BookingStatus = BookingStatus.CONFIRMED,
             ReservedSeats = seats
         };

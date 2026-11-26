@@ -402,5 +402,11 @@
   "Booking được xác nhận và giữ chỗ ngay sau khi đặt thành công. Vui lòng lưu mã đặt tour.": "Your booking is confirmed and seats are reserved. Please keep your booking code.",
   "Giá được tính theo lịch khởi hành và loại hành khách. Booking được xác nhận ngay sau khi đặt thành công.": "Prices depend on the departure and passenger types. Your booking is confirmed immediately after submission.",
   "Theo dõi đơn đặt tour, hành khách và trạng thái booking": "Track tour bookings, passengers and booking status",
-  "Chỉ có thể hủy booking đã xác nhận và còn giữ chỗ.": "Only confirmed bookings with reserved seats can be cancelled."
+  "Chỉ có thể hủy booking đã xác nhận và còn giữ chỗ.": "Only confirmed bookings with reserved seats can be cancelled.",
+  "Đang tìm kiếm…": "Searching…",
+  "Không thể tải kết quả. Vui lòng thử lại.": "Unable to load results. Please try again.",
+  "Thử lại": "Retry",
+  "Tiền trước thuế": "Subtotal before tax",
+  "Thuế ({0}%)": "Tax ({0}%)",
+  "Giá, thuế hoặc lịch khởi hành vừa thay đổi. Vui lòng kiểm tra lại thông tin và tổng tiền trước khi gửi lại.": "The price, tax or departure has changed. Please review the details and total before submitting again."
 }

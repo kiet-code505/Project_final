@@ -1,26 +1,12 @@
 // Trang danh sách địa điểm: tìm kiếm debounce, chọn nhiều, xoá, xuất CSV
 (function () {
-    const form = document.getElementById('filterForm');
-    const search = document.getElementById('searchInput');
-    const pageSize = document.getElementById('pageSizeSelect');
-
-    // ── Tìm kiếm: tự submit sau 450ms ngừng gõ ──
-    let timer;
-    search?.addEventListener('input', () => {
-        clearTimeout(timer);
-        timer = setTimeout(() => form.submit(), 450);
-    });
-    // Giữ con trỏ ở cuối ô tìm kiếm sau khi reload
-    if (search && search.value) { search.focus(); search.setSelectionRange(search.value.length, search.value.length); }
-    pageSize?.addEventListener('change', () => form.submit());
-
     // ── Chọn nhiều ──
-    const checkAll = document.getElementById('checkAll');
     const checks = () => [...document.querySelectorAll('.row-check')];
     const bulkBar = document.getElementById('bulkBar');
     const bulkCount = document.getElementById('bulkCount');
 
     function refreshBulk() {
+        const checkAll = document.getElementById('checkAll');
         const sel = checks().filter(c => c.checked);
         sel.length ? bulkBar.removeAttribute('hidden') : bulkBar.setAttribute('hidden', '');
         bulkCount.textContent = sel.length;
@@ -30,7 +16,10 @@
         }
         checks().forEach(c => c.closest('tr').classList.toggle('row-sel', c.checked));
     }
-    checkAll?.addEventListener('change', () => { checks().forEach(c => c.checked = checkAll.checked); refreshBulk(); });
+    document.addEventListener('change', event => {
+        if (event.target.id === 'checkAll') { checks().forEach(c => { c.checked = event.target.checked; }); refreshBulk(); }
+    });
+    document.addEventListener('search:updated', refreshBulk);
     document.addEventListener('change', e => { if (e.target.classList.contains('row-check')) refreshBulk(); });
     document.getElementById('bulkClear')?.addEventListener('click', () => { checks().forEach(c => c.checked = false); refreshBulk(); });
 
@@ -58,8 +47,10 @@
     }
     const closeModal = () => modal.setAttribute('hidden', '');
 
-    document.querySelectorAll('.js-delete-one').forEach(btn => btn.addEventListener('click', () =>
-        openDelete([{ id: btn.dataset.id, name: btn.dataset.name, inUse: +btn.dataset.inuse }])));
+    document.addEventListener('click', event => {
+        const btn = event.target.closest('.js-delete-one');
+        if (btn) openDelete([{ id: btn.dataset.id, name: btn.dataset.name, inUse: +btn.dataset.inuse }]);
+    });
 
     document.getElementById('bulkDelete')?.addEventListener('click', () => {
         const items = checks().filter(c => c.checked).map(c => {

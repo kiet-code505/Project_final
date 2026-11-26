@@ -13,12 +13,16 @@ public class HomeService(AppDbContext db) : IHomeService
         var tours = db.Tours.AsNoTracking().Where(t => t.Status && t.IsDeleted != true);
         var vm = new HomeIndexViewModel
         {
-            Search = search?.Trim(), DestinationId = destinationId,
+            Search = search?.Trim(),
+            DestinationId = destinationId,
             Budget = budget is "under5" or "5to10" or "10to20" or "over20" ? budget : null
         };
         var cards = tours.Select(t => new HomeTourCard
         {
-            TourId = t.TourID, Code = t.TourCode, Name = t.TourName, Duration = t.Duration,
+            TourId = t.TourID,
+            Code = t.TourCode,
+            Name = t.TourName,
+            Duration = t.Duration,
             StartLocation = t.StartLocation == null ? "" : t.StartLocation.LocationName,
             EndLocation = t.EndLocation == null ? "" : t.EndLocation.LocationName,
             ImageUrl = t.Images.OrderByDescending(i => i.IsMainImage).ThenBy(i => i.SortOrder)
@@ -46,14 +50,18 @@ public class HomeService(AppDbContext db) : IHomeService
             .OrderByDescending(p => (p.OriginalPrice - p.SalePrice!.Value) / p.OriginalPrice).Take(7)
             .Select(p => new HomeTourCard
             {
-                TourId = p.TourDeparture!.TourId, Code = p.TourDeparture.Tour!.TourCode,
-                Name = p.TourDeparture.Tour.TourName, Duration = p.TourDeparture.Tour.Duration,
+                TourId = p.TourDeparture!.TourId,
+                Code = p.TourDeparture.Tour!.TourCode,
+                Name = p.TourDeparture.Tour.TourName,
+                Duration = p.TourDeparture.Tour.Duration,
                 StartLocation = p.TourDeparture.Tour.StartLocation == null ? "" : p.TourDeparture.Tour.StartLocation.LocationName,
                 EndLocation = p.TourDeparture.Tour.EndLocation == null ? "" : p.TourDeparture.Tour.EndLocation.LocationName,
                 ImageUrl = p.TourDeparture.Tour.Images.OrderByDescending(i => i.IsMainImage).ThenBy(i => i.SortOrder).Select(i => i.ImageURL).FirstOrDefault(),
-                Price = p.SalePrice, OriginalPrice = p.OriginalPrice,
+                Price = p.SalePrice,
+                OriginalPrice = p.OriginalPrice,
                 Discount = (p.OriginalPrice - p.SalePrice!.Value) / p.OriginalPrice * 100,
-                DepartureDate = p.TourDeparture.DepartureDate, AvailableSlots = p.TourDeparture.AvailableSlots,
+                DepartureDate = p.TourDeparture.DepartureDate,
+                AvailableSlots = p.TourDeparture.AvailableSlots,
                 DepartureId = p.TourDeparture.DepartureID
             }).ToListAsync();
 

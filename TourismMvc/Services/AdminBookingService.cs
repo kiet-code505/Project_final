@@ -18,7 +18,8 @@ public class AdminBookingService(AppDbContext db, TimeProvider clock) : IAdminBo
         var stats = await db.Bookings.AsNoTracking().GroupBy(b => 1).Select(g => new
         {
             Total = g.Count(),
-            Confirmed = g.Count(b => b.BookingStatus == BookingStatus.CONFIRMED), Closed = g.Count(b => b.BookingStatus == BookingStatus.CANCELLED)
+            Confirmed = g.Count(b => b.BookingStatus == BookingStatus.CONFIRMED),
+            Closed = g.Count(b => b.BookingStatus == BookingStatus.CANCELLED)
         }).SingleOrDefaultAsync();
         var query = db.Bookings.AsNoTracking();
         if (!string.IsNullOrEmpty(filter.Search))
@@ -43,15 +44,26 @@ public class AdminBookingService(AppDbContext db, TimeProvider clock) : IAdminBo
         filter.Page = Math.Clamp(filter.Page, 1, Math.Max(1, (int)Math.Ceiling((double)count / filter.PageSize)));
         return new AdminBookingIndexViewModel
         {
-            Filter = filter, TotalItems = count, StatTotal = stats?.Total ?? 0,
-            StatConfirmed = stats?.Confirmed ?? 0, StatClosed = stats?.Closed ?? 0,
+            Filter = filter,
+            TotalItems = count,
+            StatTotal = stats?.Total ?? 0,
+            StatConfirmed = stats?.Confirmed ?? 0,
+            StatClosed = stats?.Closed ?? 0,
             Items = await query.OrderByDescending(b => b.BookingDate).ThenByDescending(b => b.BookingID)
                 .Skip((filter.Page - 1) * filter.PageSize).Take(filter.PageSize).Select(b => new AdminBookingListItem
                 {
-                    Id = b.BookingID, Code = b.BookingCode, ContactName = b.ContactFullName, ContactEmail = b.ContactEmail,
-                    ContactPhone = b.ContactPhone, BookingDate = b.BookingDate, Status = b.BookingStatus,
-                    TotalPassengers = b.TotalPassengers, TotalPrice = b.TotalPrice,
-                    TourName = b.TourDeparture!.Tour!.TourName, TourCode = b.TourDeparture.Tour.TourCode, DepartureDate = b.TourDeparture.DepartureDate
+                    Id = b.BookingID,
+                    Code = b.BookingCode,
+                    ContactName = b.ContactFullName,
+                    ContactEmail = b.ContactEmail,
+                    ContactPhone = b.ContactPhone,
+                    BookingDate = b.BookingDate,
+                    Status = b.BookingStatus,
+                    TotalPassengers = b.TotalPassengers,
+                    TotalPrice = b.TotalPrice,
+                    TourName = b.TourDeparture!.Tour!.TourName,
+                    TourCode = b.TourDeparture.Tour.TourCode,
+                    DepartureDate = b.TourDeparture.DepartureDate
                 }).ToListAsync()
         };
     }
@@ -68,7 +80,9 @@ public class AdminBookingService(AppDbContext db, TimeProvider clock) : IAdminBo
             .Select(u => new { u.FullName, u.Email }).SingleOrDefaultAsync() : null;
         return new AdminBookingDetailsViewModel
         {
-            Booking = booking, AccountName = account?.FullName, AccountEmail = account?.Email,
+            Booking = booking,
+            AccountName = account?.FullName,
+            AccountEmail = account?.Email,
             CancelBlockedReason = CancellationError(booking, Now)
         };
     }

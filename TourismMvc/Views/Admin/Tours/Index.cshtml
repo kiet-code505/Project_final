@@ -47,7 +47,7 @@
 </header>
 
 @* ── STAT CARDS ── *@
-<section class="stats-grid">
+<section data-search-summary class="stats-grid">
     <div class="stat-card">
         <div class="stat-icon stat-blue"><i data-lucide="package"></i></div>
         <div>
@@ -79,7 +79,7 @@
 </section>
 
 @* ── TOOLBAR (GET form) ── *@
-<form class="toolbar" method="get" action="/admin/tours" id="filterForm">
+<form data-auto-search class="toolbar" method="get" action="/admin/tours" id="filterForm">
     <input type="hidden" name="sortBy" value="@Model.SortBy" />
     <input type="hidden" name="sortDir" value="@Model.SortDir" />
     @if (Model.Status != null)
@@ -127,6 +127,8 @@
     </div>
 </form>
 
+<partial name="_AutoSearchStatus" />
+<div data-search-results>
 @if (Model.Items.Count == 0)
 {
     <div class="empty">
@@ -248,6 +250,7 @@ else
 }
 
 @* ── CONFIRM DELETE MODAL ── *@
+</div>
 <div class="modal-backdrop" id="confirmModal" hidden>
     <form class="confirm-modal" method="post" action="" id="deleteForm">
         @Html.AntiForgeryToken()
@@ -265,16 +268,16 @@ else
 @section Scripts {
     <script>
         (() => {
-            // Đổi dropdown → submit form lọc ngay
-            document.querySelectorAll('.js-auto-submit').forEach(s =>
-                s.addEventListener('change', () => document.getElementById('filterForm').submit()));
+
 
             const modal = document.getElementById('confirmModal');
             const form = document.getElementById('deleteForm');
             const msg = document.getElementById('confirmMessage');
             const title = document.getElementById('confirmTitle');
 
-            document.querySelectorAll('.js-delete-tour').forEach(btn => btn.addEventListener('click', () => {
+            document.addEventListener('click', event => {
+                const btn = event.target.closest('.js-delete-tour');
+                if (!btn) return;
                 const { id, name, departures } = btn.dataset;
                 form.action = `/admin/tours/${id}/delete`;
                 title.textContent = UserI18n.t("Xoá tour \"{0}\"?" ,name);
@@ -282,7 +285,7 @@ else
                     ? UserI18n.t("Không thể xóa tour đang có {0} lịch khởi hành. Bạn có thể tạm dừng tour để ngừng hiển thị." ,departures)
                     : UserI18n.t("Chỉ có thể xóa tour chưa có lịch trình, hình ảnh, lịch khởi hành hoặc booking. Hành động xóa không thể hoàn tác.");
                 modal.hidden = false;
-            }));
+            });
 
             modal.addEventListener('click', e => {
                 if (e.target === modal || e.target.closest('[data-close]')) modal.hidden = true;

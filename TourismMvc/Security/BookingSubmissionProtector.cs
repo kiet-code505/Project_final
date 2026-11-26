@@ -42,7 +42,11 @@ public class BookingSubmissionProtector(IDataProtectionProvider provider)
     }
     private static CookieOptions Options(HttpContext context, string path, TimeSpan duration) => new()
     {
-        HttpOnly = true, Secure = context.Request.IsHttps, SameSite = SameSiteMode.Lax,
-        Path = path, IsEssential = true, Expires = DateTimeOffset.UtcNow.Add(duration)
+        HttpOnly = true,
+        Secure = context.Request.IsHttps,
+        SameSite = SameSiteMode.Lax,
+        Path = path,
+        IsEssential = true,
+        Expires = DateTimeOffset.UtcNow.Add(duration)
     };
 }

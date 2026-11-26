@@ -19,13 +19,13 @@
         <div><h1>@L["Quản lý người dùng"]</h1><p>@L["Tra cứu tài khoản, quản lý trạng thái và xem lịch sử đặt tour"]</p></div>
     </div>
 </header>
-<section class="stats-grid" aria-label="@L["Thống kê tài khoản"]">
+<section data-search-summary class="stats-grid" aria-label="@L["Thống kê tài khoản"]">
     <div class="stat-card"><div class="stat-icon stat-blue"><i data-lucide="users"></i></div><div><div class="stat-label">@L["Tổng người dùng"]</div><div class="stat-value">@Model.TotalUsers</div></div></div>
     <div class="stat-card"><div class="stat-icon stat-green"><i data-lucide="user-check"></i></div><div><div class="stat-label">@L["Đang hoạt động"]</div><div class="stat-value">@Model.ActiveUsers</div></div></div>
     <div class="stat-card"><div class="stat-icon stat-red"><i data-lucide="user-x"></i></div><div><div class="stat-label">@L["Đã khóa"]</div><div class="stat-value">@Model.LockedUsers</div></div></div>
     <div class="stat-card"><div class="stat-icon stat-amber"><i data-lucide="shield-check"></i></div><div><div class="stat-label">@L["Quản trị viên"]</div><div class="stat-value">@Model.AdminUsers</div></div></div>
 </section>
-<form method="get" action="/admin/users" class="user-filters">
+<form data-auto-search method="get" action="/admin/users" class="user-filters">
     <div class="user-filter-fields">
         <div class="form-group"><label for="fullName">@L["Họ tên"]</label><input id="fullName" name="fullName" value="@Model.Filter.FullName" maxlength="100" placeholder="@L["Tìm theo tên…"]" /></div>
         <div class="form-group"><label for="phone">@L["Số điện thoại"]</label><input id="phone" name="phone" value="@Model.Filter.Phone" maxlength="30" inputmode="tel" placeholder="@L["Tìm theo số điện thoại…"]" /></div>
@@ -38,10 +38,12 @@
         <select class="select" id="role" name="role"><option value="">@L["Tất cả vai trò"]</option><option value="CUSTOMER" selected="@(Model.Filter.Role == Role.CUSTOMER)">@L["Khách hàng"]</option><option value="ADMIN" selected="@(Model.Filter.Role == Role.ADMIN)">@L["Quản trị viên"]</option><option value="TOUR_OWNER" selected="@(Model.Filter.Role == Role.TOUR_OWNER)">@L["Nhà cung cấp"]</option></select>
         <label for="pageSize" class="sr-only">@L["Số tài khoản mỗi trang"]</label>
         <select class="select" name="pageSize" id="pageSize">@foreach (var size in new[] { 6, 12, 24 }) { <option value="@size" selected="@(Model.Filter.PageSize == size)">@size @L["/ trang"]</option> }</select>
-        <button class="btn btn-primary" type="submit"><i data-lucide="search"></i>@L["Tìm kiếm"]</button>
+
         <a class="btn btn-ghost" href="/admin/users"><i data-lucide="rotate-ccw"></i>@L["Đặt lại"]</a>
     </div>
 </form>
+<partial name="_AutoSearchStatus" />
+<div data-search-results>
 <p class="user-result-count" role="status">@L["Tìm thấy"] <strong>@Model.TotalItems</strong> @L["tài khoản"]</p>
 @if (Model.Items.Count == 0)
 {
@@ -86,3 +88,5 @@ else
         }
     </footer>
 }
+
+</div>

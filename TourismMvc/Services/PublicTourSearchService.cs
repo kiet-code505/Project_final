@@ -44,7 +44,10 @@ public class PublicTourSearchService(AppDbContext db) : IPublicTourSearchService
         }
         var cards = query.Select(t => new PublicTourSearchItem
         {
-            TourId = t.TourID, Code = t.TourCode, Name = t.TourName, Duration = t.Duration,
+            TourId = t.TourID,
+            Code = t.TourCode,
+            Name = t.TourName,
+            Duration = t.Duration,
             Transportation = t.Transportation,
             StartLocation = t.StartLocation == null ? "" : t.StartLocation.LocationName,
             EndLocation = t.EndLocation == null ? "" : t.EndLocation.LocationName,

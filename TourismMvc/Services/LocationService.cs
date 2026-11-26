@@ -209,7 +209,7 @@ public class LocationService(
 
         if (deletable.Count > 0)
         {
-            db.Locations.RemoveRange(deletable);  
+            db.Locations.RemoveRange(deletable);
             await db.SaveChangesAsync();
             deletable.ForEach(l => DeleteLocalImage(l.ImageURL));
             logger.LogInformation("LocationService: Deleted {Count} locations", deletable.Count);

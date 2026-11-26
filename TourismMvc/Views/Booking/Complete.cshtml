@@ -23,6 +23,8 @@
         <h2>@b.TourDeparture?.Tour?.TourName</h2>
         <p>@L["Ngày khởi hành:"] @b.TourDeparture?.DepartureDate.ToString(L.DateTimeFormat, L.Culture)</p>
         <p>@L["Hành khách: {0} người", b.TotalPassengers]</p>
+        <p>@L["Tiền trước thuế"]: <strong>@b.SubtotalPrice.ToString("N0", L.Culture) ₫</strong></p>
+        <p>@L["Thuế ({0}%)", (b.TaxRate * 100).ToString("0.##", L.Culture)]: <strong>@b.TaxAmount.ToString("N0", L.Culture) ₫</strong></p>
         <p>@L["Tổng tiền:"] <strong>@b.TotalPrice.ToString("N0", L.Culture) ₫</strong></p>
     </section>
     <section>
