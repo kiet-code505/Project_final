@@ -5,13 +5,6 @@
     const pageSize = document.getElementById('pageSizeSelect');
 
     // ── Tìm kiếm: tự submit sau 450ms ngừng gõ ──
-    let timer;
-    search?.addEventListener('input', () => {
-        clearTimeout(timer);
-        timer = setTimeout(() => form.submit(), 450);
-    });
-    // Giữ con trỏ ở cuối ô tìm kiếm sau khi reload
-    if (search && search.value) { search.focus(); search.setSelectionRange(search.value.length, search.value.length); }
     pageSize?.addEventListener('change', () => form.submit());
 
     // ── Chọn nhiều ──

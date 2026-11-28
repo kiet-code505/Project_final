@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.EntityFrameworkCore;
 using TourismMvc.Data;
@@ -32,10 +33,10 @@ public class LocationService(
 
         if (!string.IsNullOrWhiteSpace(search))
         {
-            var pattern = $"%{search.Trim()}%";
-            q = q.Where(l => EF.Functions.ILike(l.LocationName, pattern)
-                          || EF.Functions.ILike(l.Slug, pattern)
-                          || (l.Description != null && EF.Functions.ILike(l.Description, pattern)));
+            var pattern = SearchPattern.Build(search.Trim());
+            q = q.Where(l => Regex.IsMatch(l.LocationName, pattern, RegexOptions.IgnoreCase)
+                          || Regex.IsMatch(l.Slug, pattern, RegexOptions.IgnoreCase)
+                          || (l.Description != null && Regex.IsMatch(l.Description, pattern, RegexOptions.IgnoreCase)));
         }
 
         // 2. Lọc theo vùng miền

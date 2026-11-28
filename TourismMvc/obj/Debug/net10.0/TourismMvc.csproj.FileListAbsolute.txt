@@ -113,7 +113,6 @@ C:\Users\Admin\.gemini\antigravity-ide\brain\dd4063c4-0ef0-4f58-8379-cb1a3f11bc9
 C:\Users\Admin\.gemini\antigravity-ide\brain\dd4063c4-0ef0-4f58-8379-cb1a3f11bc9d\scratch\out\TourismMvc.runtimeconfig.json
 C:\Users\Admin\.gemini\antigravity-ide\brain\dd4063c4-0ef0-4f58-8379-cb1a3f11bc9d\scratch\out\TourismMvc.dll
 C:\Users\Admin\.gemini\antigravity-ide\brain\dd4063c4-0ef0-4f58-8379-cb1a3f11bc9d\scratch\out\TourismMvc.pdb
-D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\itkjzp9cs2-{0}-cphpdivxjf-cphpdivxjf.gz
 D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\5f7tc8cih3-{0}-peda2facv9-peda2facv9.gz
 D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\lo0znw7djf-{0}-f3s8xbzljy-f3s8xbzljy.gz
 D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\c2ztwjijp8-{0}-6w8ip1ulz8-6w8ip1ulz8.gz
@@ -122,7 +121,6 @@ D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\lk5mmz47jd-{0}-6tl5gz7cl7-
 D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\9mmruat6oq-{0}-l6xl0txec5-l6xl0txec5.gz
 D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\z14awrqo9l-{0}-1fd3sy82zo-1fd3sy82zo.gz
 D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\v2heozyukz-{0}-627nhioyub-627nhioyub.gz
-D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\0zrcfkecra-{0}-kk4072vqh1-kk4072vqh1.gz
 D:\TourismMvc\artifacts\auth-check\bin-check\appsettings.Development.json
 D:\TourismMvc\artifacts\auth-check\bin-check\appsettings.json
 D:\TourismMvc\artifacts\auth-check\bin-check\TourismMvc.staticwebassets.runtime.json
@@ -175,10 +173,8 @@ D:\TourismMvc\artifacts\admin-localization-build\TourismMvc.dll
 D:\TourismMvc\artifacts\admin-localization-build\TourismMvc.pdb
 D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\xv8z1vazyg-{0}-q9jp4h8jop-q9jp4h8jop.gz
 D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\mt3mplrvqs-{0}-k7ysm336my-k7ysm336my.gz
-D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\far9wgev6c-{0}-zpkyifk5wp-zpkyifk5wp.gz
 D:\TourismMvc\TourismMvc\bin\Debug\net10.0\Localization\admin.en.json
 D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\sb7dkgqmxk-{0}-e1dqx6wwiw-e1dqx6wwiw.gz
-D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\6cgdqp4env-{0}-cobhdq2dxh-cobhdq2dxh.gz
 D:\TourismMvc\artifacts\booking-only\build\appsettings.Development.json
 D:\TourismMvc\artifacts\booking-only\build\appsettings.json
 D:\TourismMvc\artifacts\booking-only\build\Localization\admin.en.json
@@ -227,3 +223,17 @@ D:\TourismMvc\artifacts\price-check\build\TourismMvc.deps.json
 D:\TourismMvc\artifacts\price-check\build\TourismMvc.runtimeconfig.json
 D:\TourismMvc\artifacts\price-check\build\TourismMvc.dll
 D:\TourismMvc\artifacts\price-check\build\TourismMvc.pdb
+D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\itkjzp9cs2-{0}-5hurjuu9h9-5hurjuu9h9.gz
+D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\0zrcfkecra-{0}-vi6lxh3qwm-vi6lxh3qwm.gz
+D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\6cgdqp4env-{0}-6z8vygo89p-6z8vygo89p.gz
+D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\far9wgev6c-{0}-ydxy3wyw5o-ydxy3wyw5o.gz
+D:\TourismMvc\artifacts\search-build\appsettings.Development.json
+D:\TourismMvc\artifacts\search-build\appsettings.json
+D:\TourismMvc\artifacts\search-build\Localization\admin.en.json
+D:\TourismMvc\artifacts\search-build\Localization\user.en.json
+D:\TourismMvc\artifacts\search-build\TourismMvc.staticwebassets.runtime.json
+D:\TourismMvc\artifacts\search-build\TourismMvc.staticwebassets.endpoints.json
+D:\TourismMvc\artifacts\search-build\TourismMvc.deps.json
+D:\TourismMvc\artifacts\search-build\TourismMvc.runtimeconfig.json
+D:\TourismMvc\artifacts\search-build\TourismMvc.dll
+D:\TourismMvc\artifacts\search-build\TourismMvc.pdb

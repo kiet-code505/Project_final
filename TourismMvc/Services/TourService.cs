@@ -1,7 +1,9 @@
+using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using TourismMvc.Data;
+using TourismMvc.Helpers;
 using TourismMvc.Models.Entities;
 using TourismMvc.Models.ViewModels;
 
@@ -27,10 +29,10 @@ public class TourService(AppDbContext db, ILogger<TourService> logger) : ITourSe
 
         if (!string.IsNullOrWhiteSpace(search))
         {
-            var pattern = $"%{search.Trim()}%";
-            q = q.Where(t => EF.Functions.ILike(t.TourCode, pattern)
-                          || EF.Functions.ILike(t.TourName, pattern)
-                          || EF.Functions.ILike(t.Attractions, pattern));
+            var pattern = SearchPattern.Build(search.Trim());
+            q = q.Where(t => Regex.IsMatch(t.TourCode, pattern, RegexOptions.IgnoreCase)
+                          || Regex.IsMatch(t.TourName, pattern, RegexOptions.IgnoreCase)
+                          || Regex.IsMatch(t.Attractions, pattern, RegexOptions.IgnoreCase));
         }
         if (startLocId.HasValue) q = q.Where(t => t.StartLocationId == startLocId);
         if (endLocId.HasValue) q = q.Where(t => t.EndLocationId == endLocId);
