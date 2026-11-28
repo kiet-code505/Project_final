@@ -222,9 +222,9 @@ D:\TourismMvc\artifacts\price-check\build\TourismMvc.runtimeconfig.json
 D:\TourismMvc\artifacts\price-check\build\TourismMvc.dll
 D:\TourismMvc\artifacts\price-check\build\TourismMvc.pdb
 D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\iit0cpoyxp-{0}-n8r4545lol-n8r4545lol.gz
-D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\itkjzp9cs2-{0}-d06zhxu0rn-d06zhxu0rn.gz
-D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\xv8z1vazyg-{0}-bchlfyxknh-bchlfyxknh.gz
-D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\6cgdqp4env-{0}-gqzmxxy6zg-gqzmxxy6zg.gz
-D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\v9amkts8kq-{0}-ww18239q66-ww18239q66.gz
-D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\0zrcfkecra-{0}-0jsrv9fgr9-0jsrv9fgr9.gz
-D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\iw7cdsu8hb-{0}-q1emo4expf-q1emo4expf.gz
+D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\itkjzp9cs2-{0}-sm5c86x3ry-sm5c86x3ry.gz
+D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\xv8z1vazyg-{0}-3jwjdfghbt-3jwjdfghbt.gz
+D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\6cgdqp4env-{0}-4avp2ci4cr-4avp2ci4cr.gz
+D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\v9amkts8kq-{0}-idtqv2moti-idtqv2moti.gz
+D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\iw7cdsu8hb-{0}-l3ms3ly01h-l3ms3ly01h.gz
+D:\TourismMvc\TourismMvc\obj\Debug\net10.0\compressed\0zrcfkecra-{0}-cni8kn5hhm-cni8kn5hhm.gz

@@ -23,7 +23,7 @@ string?>
         </div>
     </div>
 </header>
-<section data-search-summary class="stats-grid booking-stats" aria-label="@L["Thống kê booking"]">
+<section class="stats-grid booking-stats" aria-label="@L["Thống kê booking"]">
     <div class="stat-card">
         <div class="stat-icon stat-blue"><i data-lucide="tickets"></i></div>
         <div>
@@ -46,7 +46,7 @@ string?>
         </div>
     </div>
 </section>
-<form data-auto-search method="get" action="/admin/bookings" class="booking-filter">
+<form method="get" action="/admin/bookings" class="booking-filter">
     <div asp-validation-summary="All" class="booking-validation" role="alert"></div>
     <div class="booking-filter-main">
         <div class="form-group"><label for="search">@L["Tìm booking"]</label><input id="search" name="search"
@@ -71,12 +71,12 @@ string?>
                             <option value="@size"
                                     selected="@(Model.Filter.PageSize == size)">@size @L["/ trang"]</option>
                         }
-                    </select></div><a
+                    </select></div><button type="submit" class="btn btn-primary"><i data-lucide="search"></i>@L["T?m ki?m"]</button><a
                     href="/admin/bookings" class="btn btn-ghost"><i data-lucide="rotate-ccw"></i>@L["Đặt lại"]</a>
                 </div>
             </form>
-<partial name="_AutoSearchStatus" />
-<div id="booking-results" data-search-results>
+<p id="booking-search-error" class="booking-validation" role="alert" hidden>@L["Kh?ng th? t?i k?t qu?. Vui l?ng b?m T?m ki?m ?? th? l?i."]</p>
+
             <p class="booking-result-count" role="status">@L["Tìm thấy"] <strong>@Model.TotalItems</strong> booking</p>
             @if (Model.Items.Count == 0)
             {
@@ -156,4 +156,3 @@ string?>
                         </div>
                     }
 
-</div>

@@ -14,7 +14,7 @@ public class BookingOrderService(AppDbContext db, TimeProvider clock) : IBooking
 {
     private DateTime Today => BookingTime.Now(clock).Date;
     private static string Quote(TourDeparture departure, IEnumerable<DeparturePricing> prices) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(
-        BookingTax.Rate.ToString(CultureInfo.InvariantCulture) + "|tax-round-vnd-away-from-zero|" + departure.DepartureDate.ToString("O") + "|" + string.Join("|", prices.OrderBy(p => p.PassengerType).ThenBy(p => p.PricingID)
+        departure.DepartureDate.ToString("O") + "|" + string.Join("|", prices.OrderBy(p => p.PassengerType).ThenBy(p => p.PricingID)
             .Select(p => $"{p.PassengerType}:{p.OriginalPrice.ToString(CultureInfo.InvariantCulture)}:{p.SalePrice?.ToString(CultureInfo.InvariantCulture)}")))));
 
     public async Task<BookingTourInfo?> GetInfoAsync(string tourCode, int departureId)
@@ -74,7 +74,7 @@ public class BookingOrderService(AppDbContext db, TimeProvider clock) : IBooking
         { modelState.AddModelError("", "Lịch khởi hành không còn nhận đặt chỗ. Vui lòng chọn lịch khác."); return null; }
         var prices = await db.Pricings.AsNoTracking().Where(p => p.DepartureId == departure.DepartureID && (p.PassengerType == PassengerType.ADULT || p.PassengerType == PassengerType.CHILD || p.PassengerType == PassengerType.INFANT)).ToListAsync();
         if (Quote(departure, prices) != submission.QuoteStamp)
-        { modelState.AddModelError("", "Giá, thuế hoặc lịch khởi hành vừa thay đổi. Vui lòng kiểm tra lại thông tin và tổng tiền trước khi gửi lại."); return null; }
+        { modelState.AddModelError("", "Giá hoặc lịch khởi hành vừa thay đổi. Vui lòng kiểm tra lại thông tin và tổng tiền trước khi gửi lại."); return null; }
         if (input.Passengers.Count is < 1 or > 50)
         { modelState.AddModelError("", "Mỗi yêu cầu đặt tour cần từ 1 đến 50 hành khách."); return null; }
         var adults = input.Passengers.Count(p => p.PassengerType == "ADULT");
@@ -106,8 +106,7 @@ public class BookingOrderService(AppDbContext db, TimeProvider clock) : IBooking
             });
         }
         if (!modelState.IsValid) return null;
-        var subtotal = passengers.Sum(p => p.BasePrice);
-        var tax = BookingTax.Calculate(subtotal);
+        var total = passengers.Sum(p => p.BasePrice);
         var booking = new Booking
         {
             BookingCode = submission.Code,
@@ -121,10 +120,8 @@ public class BookingOrderService(AppDbContext db, TimeProvider clock) : IBooking
             UserId = submission.UserId,
             Passengers = passengers,
             TotalPassengers = passengers.Count,
-            SubtotalPrice = subtotal,
-            TaxRate = BookingTax.Rate,
-            TaxAmount = tax,
-            TotalPrice = subtotal + tax,
+            SubtotalPrice = total,
+            TotalPrice = total,
             BookingStatus = BookingStatus.CONFIRMED,
             ReservedSeats = seats
         };
